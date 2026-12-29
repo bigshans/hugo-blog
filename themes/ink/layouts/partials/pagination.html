@@ -1,4 +1,4 @@
-{{- $pag := .Paginator -}}
+{{- $pag := . -}}
 {{- if gt $pag.TotalPages 1 }}
 <nav class="pagination" aria-label="分页">
   {{- if $pag.HasPrev }}

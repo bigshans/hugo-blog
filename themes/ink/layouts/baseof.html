@@ -9,7 +9,7 @@
     {{- end }}
     <a class="skip-link" href="#main">跳到正文</a>
     {{- partial "header.html" . -}}
-    <main id="main">
+    <main id="main"{{ if and .IsPage (eq .Section "post") }} class="post-main"{{ end }}>
       <div class="wrap">
         {{- block "main" . }}{{ end -}}
       </div>

@@ -1,36 +1,39 @@
 {{ define "main" }}
   {{- $posts := where site.RegularPages "Section" "post" -}}
-  {{- $latest := false -}}
-  {{- with $posts.ByDate.Reverse -}}{{- $latest = index . 0 -}}{{- end -}}
-  {{- if eq .Paginator.PageNumber 1 }}
+  {{- $pinned := sort (where $posts "Weight" ">" 0) "Weight" -}}
+  {{- $feed := where $posts.ByDate.Reverse "Weight" "=" 0 -}}
+  {{- $paginator := .Paginate $feed -}}
   <section class="masthead">
     <div class="masthead-copy">
       <p class="eyebrow">{{ with site.Params.since }}Since {{ . }}{{ else }}Blog{{ end }}</p>
       <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
-      <p class="masthead-sub">Notes on code, books &amp; everyday life.</p>
       <ul class="masthead-stats">
         <li><a href="{{ "post/" | relURL }}"><span class="stat-num">{{ len $posts }}</span><span class="stat-label">文章</span></a></li>
         <li><a href="{{ "tags/" | relURL }}"><span class="stat-num">{{ len site.Taxonomies.tags }}</span><span class="stat-label">标签</span></a></li>
         <li><a href="{{ "categories/" | relURL }}"><span class="stat-num">{{ len site.Taxonomies.categories }}</span><span class="stat-label">分类</span></a></li>
       </ul>
     </div>
-    {{- with $latest }}
-    <a class="latest-card" href="{{ .RelPermalink }}">
-      <span class="latest-kicker">最近更新</span>
-      <span class="latest-title">{{ .Title }}</span>
-      <span class="latest-meta">
-        <span>{{ .Date.Format "2006-01-02" }}</span>
-        <span class="latest-arrow" aria-hidden="true">→</span>
-      </span>
-    </a>
+    {{- if eq $paginator.PageNumber 1 }}
+    {{- with $pinned }}
+    <div class="pinned-notes" aria-label="置顶文章">
+      {{- range . }}
+      <a class="pinned-note" href="{{ .RelPermalink }}">
+        <span class="pinned-badge">置顶</span>
+        <span class="pinned-title">{{ replaceRE `^\[置顶\]\s*` "" .Title }}</span>
+        <span class="pinned-meta">
+          <span>{{ .Date.Format "2006-01-02" }}</span>
+          <span class="pinned-arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+      {{- end }}
+    </div>
+    {{- end }}
     {{- end }}
   </section>
-  {{- end }}
 
-  {{- $pages := .Paginator.Pages }}
-  <div{{ if eq .Paginator.PageNumber 1 }}{{ else }} style="padding-top:2.25rem"{{ end }}>
-    {{- partial "post-list.html" (dict "pages" $pages "summary" true) }}
+  <div class="home-list">
+    {{- partial "post-list.html" (dict "pages" $paginator.Pages "summary" true) }}
   </div>
 
-  {{- partial "pagination.html" . }}
+  {{- partial "pagination.html" $paginator }}
 {{ end }}

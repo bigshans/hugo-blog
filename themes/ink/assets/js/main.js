@@ -74,17 +74,18 @@
   }
   window.__inkRevealReady = true;
 
-  /* Collapse the table of contents on small screens --------------------- */
-  document.querySelectorAll(".toc[open]").forEach(function (toc) {
-    if (window.matchMedia("(max-width: 640px)").matches) {
-      toc.open = false;
-    }
-  });
-
-  /* Copy buttons for code blocks ----------------------------------------- */
+  /* Copy buttons + language badges for code blocks ----------------------- */
   document.querySelectorAll(".highlight").forEach(function (block) {
     var code = block.querySelector("pre code");
     if (!code) return;
+
+    var lang = code.getAttribute("data-lang") || "";
+    if (lang && lang !== "fallback" && !/^\d+$/.test(lang)) {
+      var badge = document.createElement("span");
+      badge.className = "code-lang";
+      badge.textContent = lang;
+      block.appendChild(badge);
+    }
 
     var btn = document.createElement("button");
     btn.className = "copy-btn";
@@ -123,4 +124,84 @@
 
     block.appendChild(btn);
   });
+
+  /* § permalink anchors on h2 headings ------------------------------------ */
+  document.querySelectorAll(".prose h2[id]").forEach(function (h) {
+    var anchor = document.createElement("a");
+    anchor.className = "heading-anchor";
+    anchor.href = "#" + h.id;
+    anchor.setAttribute("aria-label", "链接到本节");
+    anchor.textContent = "§";
+    h.insertBefore(anchor, h.firstChild);
+  });
+
+  /* Scroll-spy highlight for the sticky side-rail TOC --------------------- */
+  var tocSide = document.querySelector(".post-toc nav");
+  if (tocSide) {
+    var headings = Array.prototype.slice.call(
+      document.querySelectorAll(".prose h2[id], .prose h3[id]")
+    );
+    var tocLinks = {};
+    tocSide.querySelectorAll("a[href^='#']").forEach(function (a) {
+      var id = decodeURIComponent(a.getAttribute("href").slice(1));
+      tocLinks[id] = a;
+    });
+
+    if (headings.length) {
+      var activeToc = null;
+      var spyTicking = false;
+
+      var rail = document.querySelector(".post-toc");
+
+      var setActive = function (id) {
+        var link = tocLinks[id];
+        if (!link || link === activeToc) return;
+        if (activeToc) {
+          activeToc.classList.remove("is-active");
+          activeToc.removeAttribute("aria-current");
+        }
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "true");
+        activeToc = link;
+        if (rail) {
+          var lr = link.getBoundingClientRect();
+          var rr = rail.getBoundingClientRect();
+          if (lr.top < rr.top + 12 || lr.bottom > rr.bottom - 12) {
+            rail.scrollTop += lr.top - rr.top - rr.height / 2 + lr.height / 2;
+          }
+        }
+      };
+
+      var updateSpy = function () {
+        spyTicking = false;
+        if (!rail || rail.offsetParent === null) return;
+        var header = document.querySelector(".site-header");
+        var offset = header ? header.getBoundingClientRect().bottom + 16 : 92;
+        var currentId = null;
+        headings.forEach(function (el) {
+          if (el.getBoundingClientRect().top <= offset) {
+            currentId = el.id;
+          }
+        });
+        if (currentId) {
+          setActive(currentId);
+        } else if (activeToc) {
+          activeToc.classList.remove("is-active");
+          activeToc.removeAttribute("aria-current");
+          activeToc = null;
+        }
+      };
+
+      var onSpyScroll = function () {
+        if (!spyTicking) {
+          spyTicking = true;
+          window.requestAnimationFrame(updateSpy);
+        }
+      };
+
+      window.addEventListener("scroll", onSpyScroll, { passive: true });
+      window.addEventListener("resize", onSpyScroll);
+      updateSpy();
+    }
+  }
 })();

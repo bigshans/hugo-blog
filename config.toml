@@ -33,7 +33,7 @@ copyright = "bigshans"
 
   [markup.tableOfContents]
     startLevel = 2
-    endLevel = 4
+    endLevel = 3
 
 [[menu.main]]
   name = "首页"
