@@ -1,6 +1,6 @@
 /* ==========================================================================
    ink — a quiet, typographic Hugo theme
-   Fonts: Great Vibes, Newsreader (SIL Open Font License 1.1)
+   Fonts: Great Vibes, Newsreader, LXGW WenKai (SIL Open Font License 1.1)
    ========================================================================== */
 
 @font-face {
@@ -62,6 +62,9 @@
   --btn-bg: #ffffff;
 
   --font-script: "Great Vibes", "Noto Serif CJK SC", "Songti SC", cursive;
+  --font-kai: "LXGW WenKai", "霞鹜文楷", "LXGW WenKai Screen", "霞鹜文楷 Screen",
+    "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC",
+    "STSong", "SimSun", Georgia, serif;
   --font-serif: "Newsreader", "Noto Serif CJK SC", "Noto Serif SC",
     "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia,
     "Times New Roman", serif;
@@ -122,6 +125,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -163,6 +167,61 @@ button {
 
 [hidden] {
   display: none !important;
+}
+
+/* Motion ------------------------------------------------------------------ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.masthead,
+.page-head,
+.post-header,
+.not-found {
+  animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-reveal] {
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.js [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.reading-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
 }
 
 .skip-link {
@@ -210,29 +269,8 @@ button {
   transition: color 0.25s ease;
 }
 
-.brand-seal {
-  display: inline-grid;
-  place-items: center;
-  width: 1.42rem;
-  height: 1.42rem;
-  border-radius: 3px;
-  background: var(--accent);
-  color: var(--bg);
-  font-family: var(--font-serif);
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
-  transform: rotate(-4deg);
-  transition: transform 0.3s ease, background 0.25s ease;
-}
-
 .brand:hover .brand-text {
   color: var(--accent);
-}
-
-.brand:hover .brand-seal {
-  transform: rotate(2deg);
 }
 
 .site-nav {
@@ -258,7 +296,7 @@ button {
   color: var(--ink);
 }
 
-.site-nav a[aria-current="page"]::after {
+.site-nav a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -266,6 +304,14 @@ button {
   bottom: -0.15rem;
   height: 1px;
   background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .theme-toggle {
@@ -287,9 +333,18 @@ button {
   border-color: var(--line-strong);
 }
 
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
 .theme-toggle svg {
   width: 15px;
   height: 15px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-14deg);
 }
 
 .icon-sun {
@@ -401,10 +456,19 @@ main {
   transition: color 0.2s ease, background-size 0.25s ease;
 }
 
+.post-date {
+  transition: color 0.25s ease;
+}
+
 .post-list > li:hover .post-link,
 .archive-year li:hover .post-link {
   color: var(--accent);
   background-size: 100% 1px;
+}
+
+.post-list > li:hover .post-date,
+.archive-year li:hover .post-date {
+  color: var(--accent);
 }
 
 .post-entry {
@@ -485,12 +549,15 @@ main {
   border-radius: 999px;
   font-size: 0.9rem;
   color: var(--ink-2);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
 }
 
 .terms a:hover {
   color: var(--accent);
   border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
 }
 
 .terms sup {
@@ -615,6 +682,7 @@ main {
 
 .toc nav {
   margin-top: 0.75rem;
+  animation: fade-in 0.25s ease;
 }
 
 .toc ul {
@@ -645,9 +713,9 @@ main {
 
 .prose {
   padding-top: 1.75rem;
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  line-height: 1.82;
+  font-family: var(--font-kai);
+  font-size: 1.02rem;
+  line-height: 1.85;
   overflow-wrap: break-word;
 }
 
@@ -827,7 +895,8 @@ main {
   opacity: 1;
 }
 
-.copy-btn:hover {
+.copy-btn:hover,
+.copy-btn.copied {
   color: var(--accent);
   border-color: var(--accent);
 }
@@ -846,8 +915,8 @@ main {
   margin: 1.4rem 0;
   overflow-x: auto;
   border-collapse: collapse;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-family: var(--font-kai);
+  font-size: 0.92rem;
   line-height: 1.65;
 }
 
@@ -939,12 +1008,15 @@ main {
   border-radius: 999px;
   font-size: 0.82rem;
   color: var(--ink-2);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
 }
 
 .tag-list a:hover {
   color: var(--accent);
   border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
 }
 
 .post-nav {
@@ -959,11 +1031,14 @@ main {
   padding: 1rem 1.15rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
 }
 
 .post-nav a:hover {
   border-color: var(--line-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.35);
 }
 
 .post-nav a.next {
@@ -1320,13 +1395,7 @@ main {
     font-size: 1.5rem;
   }
 
-  .brand-seal {
-    width: 1.22rem;
-    height: 1.22rem;
-    font-size: 0.72rem;
-  }
-
-  .site-nav {
+    .site-nav {
     gap: 0.85rem;
     font-size: 0.88rem;
   }
@@ -1335,7 +1404,7 @@ main {
     padding: 0.45rem 0;
   }
 
-  .site-nav a[aria-current="page"]::after {
+  .site-nav a::after {
     bottom: 0.25rem;
   }
 
@@ -1418,7 +1487,7 @@ main {
   .prose {
     padding-top: 1.5rem;
     font-size: 1rem;
-    line-height: 1.8;
+    line-height: 1.82;
   }
 
   .prose h2 {
@@ -1545,13 +1614,7 @@ main {
     font-size: 1.36rem;
   }
 
-  .brand-seal {
-    width: 1.14rem;
-    height: 1.14rem;
-    font-size: 0.68rem;
-  }
-
-  .site-nav {
+    .site-nav {
     gap: 0.65rem;
     font-size: 0.82rem;
   }

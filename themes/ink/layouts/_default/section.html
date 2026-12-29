@@ -11,10 +11,10 @@
   <section class="archive-year">
     <h2>{{ .Key }}</h2>
     <ul>
-      {{- range .Pages }}
-      <li>
-        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
-        <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- range $i, $p := .Pages }}
+      <li data-reveal style="--d: {{ mul (mod $i 6) 40 }}ms">
+        <time class="post-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "01-02" }}</time>
+        <a class="post-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
       </li>
       {{- end }}
     </ul>

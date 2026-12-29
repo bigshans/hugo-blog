@@ -56,6 +56,5 @@ copyright = "bigshans"
 [params]
   description = "记录技术、阅读与生活。"
   author = "bigshans"
-  seal = "山"
   since = "2020"
   github = "https://github.com/bigshans"

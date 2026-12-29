@@ -1,13 +1,13 @@
 {{- $pages := .pages -}}
 {{- $summary := .summary | default false -}}
 <ul class="post-list">
-  {{- range $pages }}
-  <li>
-    <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  {{- range $i, $p := $pages }}
+  <li data-reveal style="--d: {{ mul (mod $i 6) 40 }}ms">
+    <time class="post-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
     <div class="post-entry">
-      <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <a class="post-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
       {{- if $summary }}
-      {{- $text := .Summary | plainify | htmlUnescape | chomp }}
+      {{- $text := $p.Summary | plainify | htmlUnescape | chomp }}
       {{- with $text }}
       <p class="post-summary">{{ . | truncate 110 }}</p>
       {{- end }}

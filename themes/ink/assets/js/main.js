@@ -24,6 +24,56 @@
     });
   }
 
+  /* Reading progress bar -------------------------------------------------- */
+  var progressBar = document.querySelector(".reading-progress span");
+  if (progressBar) {
+    var progressTicking = false;
+    var updateProgress = function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? window.scrollY / max : 0;
+      ratio = Math.min(1, Math.max(0, ratio));
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      progressTicking = false;
+    };
+    var onScroll = function () {
+      if (!progressTicking) {
+        progressTicking = true;
+        window.requestAnimationFrame(updateProgress);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  }
+
+  /* Reveal post rows as they enter the viewport ---------------------------- */
+  var revealItems = document.querySelectorAll("[data-reveal]");
+  if (revealItems.length) {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    } else {
+      var revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -4% 0px", threshold: 0.05 }
+      );
+      revealItems.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+    }
+  }
+  window.__inkRevealReady = true;
+
   /* Collapse the table of contents on small screens --------------------- */
   document.querySelectorAll(".toc[open]").forEach(function (toc) {
     if (window.matchMedia("(max-width: 640px)").matches) {
@@ -47,9 +97,11 @@
       var text = code.innerText;
       var done = function () {
         btn.textContent = "已复制";
+        btn.classList.add("copied");
         clearTimeout(timer);
         timer = setTimeout(function () {
           btn.textContent = "复制";
+          btn.classList.remove("copied");
         }, 1500);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {

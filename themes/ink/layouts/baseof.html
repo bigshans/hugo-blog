@@ -4,6 +4,9 @@
     {{- partial "head.html" . -}}
   </head>
   <body>
+    {{- if and .IsPage (eq .Section "post") }}
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+    {{- end }}
     <a class="skip-link" href="#main">跳到正文</a>
     {{- partial "header.html" . -}}
     <main id="main">
