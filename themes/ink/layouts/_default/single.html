@@ -1,15 +1,11 @@
 {{ define "main" }}
   <article class="post">
     <header class="post-header">
-      {{- if or (.GetTerms "categories") .Params.categories }}
-      <div class="post-kicker">
-        {{- range .GetTerms "categories" }}
-        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-        {{- end }}
-      </div>
-      {{- end }}
       <h1>{{ .Title }}</h1>
       <div class="post-meta">
+        {{- with .GetTerms "categories" }}
+        <span class="post-meta-cats">{{ range $i, $c := . }}{{ if $i }} / {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>{{ end }}</span>
+        {{- end }}
         <span>{{ .Date.Format "2006-01-02" }}</span>
         {{- if .WordCount }}
         <span>{{ .WordCount }} 字</span>
