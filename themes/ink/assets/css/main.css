@@ -68,7 +68,8 @@
   --glow-1: rgba(236, 197, 165, 0.55);
   --glow-2: rgba(166, 61, 47, 0.12);
   --glow-3: rgba(150, 176, 186, 0.3);
-  --grain-opacity: 0.085;
+  --grain-opacity: 0.16;
+  --grain-blend: multiply;
 
   --font-script: "Great Vibes", "Noto Serif CJK SC", "Songti SC", cursive;
   --font-kai: "LXGW WenKai", "霞鹜文楷", "LXGW WenKai Screen", "霞鹜文楷 Screen",
@@ -110,6 +111,7 @@
   --glow-2: rgba(110, 140, 180, 0.18);
   --glow-3: rgba(160, 125, 90, 0.14);
   --grain-opacity: 0.09;
+  --grain-blend: normal;
 
   color-scheme: dark;
 }
@@ -190,6 +192,7 @@ body::after {
   z-index: 0;
   pointer-events: none;
   opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
   background-size: 150px 150px, 420px 420px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.65' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
