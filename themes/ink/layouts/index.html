@@ -4,6 +4,7 @@
   {{- with $posts.ByDate.Reverse -}}{{- $latest = index . 0 -}}{{- end -}}
   {{- if eq .Paginator.PageNumber 1 }}
   <section class="masthead">
+    {{ partial "shan-shui.html" . }}
     <div class="masthead-copy">
       <p class="eyebrow">{{ with site.Params.since }}Since {{ . }}{{ else }}Blog{{ end }}</p>
       <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
@@ -11,7 +12,7 @@
       <ul class="masthead-stats">
         <li><span class="stat-num">{{ len $posts }}</span><span class="stat-label">文章</span></li>
         <li><span class="stat-num">{{ len site.Taxonomies.tags }}</span><span class="stat-label">标签</span></li>
-        <li><span class="stat-num">{{ site.Params.since | default "2020" }}</span><span class="stat-label">年起</span></li>
+        <li><span class="stat-num">{{ len site.Taxonomies.categories }}</span><span class="stat-label">分类</span></li>
       </ul>
     </div>
     {{- with $latest }}
