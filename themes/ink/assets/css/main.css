@@ -782,6 +782,10 @@ main {
   min-width: 0;
 }
 
+.archive-year li:last-child {
+  border-bottom: 0;
+}
+
 .term-index {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
