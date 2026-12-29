@@ -1,0 +1,22 @@
+{{- if not (eq site.Params.live2d false) }}
+<script type="module">
+  import "{{ "live2d/waifu-tips.js" | relURL }}";
+  const start = () => {
+    if (window.matchMedia("(max-width: 1000px)").matches) return;
+    window.initWidget({
+      waifuPath: "{{ "live2d/tips.json" | relURL }}",
+      cdnPath: "{{ "live2d/api/" | relURL }}",
+      cubism2Path: "{{ "live2d/live2d.min.js" | relURL }}",
+      modelId: 0,
+      tools: [],
+      drag: false,
+      logLevel: "error",
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+</script>
+{{- end }}

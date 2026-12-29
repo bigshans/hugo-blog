@@ -1,0 +1,12 @@
+{
+  "mouseover": [],
+  "click": [],
+  "seasons": [],
+  "time": [],
+  "message": {
+    "default": [],
+    "hover": { "body": [], "head": [] },
+    "tap": { "body": [], "head": [] }
+  },
+  "tools": []
+}

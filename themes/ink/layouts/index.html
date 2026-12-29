@@ -1,12 +1,29 @@
 {{ define "main" }}
+  {{- $posts := where site.RegularPages "Section" "post" -}}
+  {{- $latest := false -}}
+  {{- with $posts.ByDate.Reverse -}}{{- $latest = index . 0 -}}{{- end -}}
   {{- if eq .Paginator.PageNumber 1 }}
   <section class="masthead">
     <div class="masthead-copy">
       <p class="eyebrow">{{ with site.Params.since }}Since {{ . }}{{ else }}Blog{{ end }}</p>
-      {{- with site.Params.description }}
-      <p class="masthead-desc">{{ . }}</p>
-      {{- end }}
+      <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
+      <p class="masthead-sub">Notes on code, books &amp; everyday life.</p>
+      <ul class="masthead-stats">
+        <li><span class="stat-num">{{ len $posts }}</span><span class="stat-label">文章</span></li>
+        <li><span class="stat-num">{{ len site.Taxonomies.tags }}</span><span class="stat-label">标签</span></li>
+        <li><span class="stat-num">{{ site.Params.since | default "2020" }}</span><span class="stat-label">年起</span></li>
+      </ul>
     </div>
+    {{- with $latest }}
+    <a class="latest-card" href="{{ .RelPermalink }}">
+      <span class="latest-kicker">最近更新</span>
+      <span class="latest-title">{{ .Title }}</span>
+      <span class="latest-meta">
+        <span>{{ .Date.Format "2006-01-02" }}</span>
+        <span class="latest-arrow" aria-hidden="true">→</span>
+      </span>
+    </a>
+    {{- end }}
   </section>
   {{- end }}
 

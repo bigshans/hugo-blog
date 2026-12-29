@@ -450,33 +450,6 @@ main {
 
 /* Masthead (home) --------------------------------------------------------- */
 
-.masthead {
-  padding-bottom: 2.75rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.masthead-copy {
-  min-width: 0;
-}
-
-.mascot {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 0;
-  z-index: 40;
-  width: 106px;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 4px 10px rgba(31, 29, 26, 0.14));
-}
-
-.mascot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  -webkit-user-drag: none;
-}
-
 .eyebrow {
   margin: 0;
   font-family: var(--font-mono);
@@ -496,17 +469,152 @@ main {
   background: var(--accent);
 }
 
-.masthead .masthead-desc {
-  margin: 0.9rem 0 0;
-  max-width: 32rem;
-  color: var(--ink-2);
-  font-family: var(--font-kai);
-  font-size: 1.14rem;
-  letter-spacing: 0.01em;
+.masthead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15.5rem;
+  gap: 2rem;
+  align-items: end;
+  padding: 2.1rem 0 2.4rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.masthead .masthead-desc::first-letter {
+.masthead::before {
+  content: "墨";
+  position: absolute;
+  right: 9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-serif);
+  font-size: 11.5rem;
+  font-weight: 700;
+  line-height: 1;
   color: var(--ink);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+
+.masthead > * {
+  position: relative;
+  z-index: 1;
+}
+
+.masthead-copy {
+  min-width: 0;
+}
+
+.masthead-title {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+
+.masthead-title .mark {
+  color: var(--accent);
+  background-image: linear-gradient(transparent 84%, var(--accent-soft) 84%);
+  padding: 0 0.06em;
+}
+
+.masthead-sub {
+  margin: 0.7rem 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.015em;
+  color: var(--ink-3);
+}
+
+.masthead-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+}
+
+.masthead-stats li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.masthead-stats .stat-num {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.masthead-stats .stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.latest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.95rem 1.05rem 0.9rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.latest-card:hover {
+  transform: translateY(-2px);
+  background: var(--glass-bg-strong);
+  border-color: var(--line-strong);
+}
+
+.latest-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.latest-title {
+  font-family: var(--font-kai);
+  font-size: 1.04rem;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.latest-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.latest-arrow {
+  color: var(--accent);
+  transition: transform 0.25s ease;
+}
+
+.latest-card:hover .latest-arrow {
+  transform: translateX(3px);
 }
 
 /* Post list --------------------------------------------------------------- */
@@ -1558,9 +1666,6 @@ main {
     padding-bottom: 1.75rem;
   }
 
-  .mascot {
-    display: none;
-  }
 
   .masthead .masthead-desc {
     margin-top: 0.7rem;
@@ -1800,5 +1905,45 @@ main {
 
   .wrap {
     width: 100%;
+  }
+}
+
+/* Live2D corner mascot ---------------------------------------------------- */
+
+#waifu {
+  position: fixed;
+  right: -0.75rem;
+  bottom: -1.25rem;
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+#waifu.waifu-active {
+  opacity: 1;
+}
+
+#live2d {
+  display: block;
+  width: 280px;
+  height: 280px;
+}
+
+#waifu-tips,
+#waifu-tool,
+#waifu-toggle {
+  display: none !important;
+}
+
+@media (max-width: 1200px) {
+  #live2d {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 1000px) {
+  #waifu {
+    display: none;
   }
 }
