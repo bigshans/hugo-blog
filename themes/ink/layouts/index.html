@@ -4,7 +4,6 @@
   {{- with $posts.ByDate.Reverse -}}{{- $latest = index . 0 -}}{{- end -}}
   {{- if eq .Paginator.PageNumber 1 }}
   <section class="masthead">
-    {{ partial "shan-shui.html" . }}
     <div class="masthead-copy">
       <p class="eyebrow">{{ with site.Params.since }}Since {{ . }}{{ else }}Blog{{ end }}</p>
       <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
