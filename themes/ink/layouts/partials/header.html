@@ -1,13 +1,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
-    {{- $words := split site.Title " " -}}
-    {{- $last := index $words (sub (len $words) 1) -}}
-    {{- $first := delimit (first (sub (len $words) 1) $words) " " -}}
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}">
-      <span class="brand-text">
-        {{- with $first }}<span class="brand-main">{{ . }}</span>{{ end }}
-        <span class="brand-alt">{{ $last }}</span>
-      </span>
+      <span class="brand-text">{{ site.Title }}</span>
       <span class="brand-seal" aria-hidden="true">{{ site.Params.seal | default "山" }}</span>
     </a>
     <nav class="site-nav" aria-label="主导航">

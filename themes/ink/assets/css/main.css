@@ -1,23 +1,14 @@
 /* ==========================================================================
    ink — a quiet, typographic Hugo theme
-   Fonts: Instrument Serif, Newsreader (SIL Open Font License 1.1)
+   Fonts: Great Vibes, Newsreader (SIL Open Font License 1.1)
    ========================================================================== */
 
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Great Vibes";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  src: url("/fonts/great-vibes-latin-400-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -69,10 +60,8 @@
   --code-bg: #f4f1ea;
   --code-border: #e6e1d7;
   --btn-bg: #ffffff;
-  --swash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C20 2.5 42 2 58 6c13 3.4 27 4.2 40-1.5' fill='none' stroke='%23a63d2f' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
 
-  --font-display: "Instrument Serif", "Noto Serif CJK SC", "Noto Serif SC",
-    "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-script: "Great Vibes", "Noto Serif CJK SC", "Songti SC", cursive;
   --font-serif: "Newsreader", "Noto Serif CJK SC", "Noto Serif SC",
     "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia,
     "Times New Roman", serif;
@@ -100,7 +89,6 @@
   --code-bg: #1a1918;
   --code-border: #2a2724;
   --btn-bg: #1a1918;
-  --swash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C20 2.5 42 2 58 6c13 3.4 27 4.2 40-1.5' fill='none' stroke='%23e08a70' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
 
   color-scheme: dark;
 }
@@ -207,49 +195,19 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .brand-text {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3em;
-  font-family: var(--font-display);
-  line-height: 1;
-}
-
-.brand-main {
-  font-size: 1.62rem;
+  font-family: var(--font-script);
+  font-size: 1.9rem;
   font-weight: 400;
+  line-height: 1.15;
   letter-spacing: 0.01em;
+  padding-bottom: 0.1em;
   transition: color 0.25s ease;
-}
-
-.brand-alt {
-  position: relative;
-  font-size: 1.55rem;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0.01em;
-  color: var(--ink-2);
-  transition: color 0.25s ease;
-}
-
-/* hand-drawn swash under the italic word */
-.brand-alt::after {
-  content: "";
-  position: absolute;
-  left: -0.12em;
-  right: -0.14em;
-  bottom: -0.34em;
-  height: 0.3em;
-  background: var(--swash) center / 100% 100% no-repeat;
-  opacity: 0.9;
-  transform-origin: left center;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  pointer-events: none;
 }
 
 .brand-seal {
@@ -269,17 +227,8 @@ button {
   transition: transform 0.3s ease, background 0.25s ease;
 }
 
-.brand:hover .brand-main {
+.brand:hover .brand-text {
   color: var(--accent);
-}
-
-.brand:hover .brand-alt {
-  color: var(--ink);
-}
-
-.brand:hover .brand-alt::after {
-  opacity: 1;
-  transform: scaleX(1.04);
 }
 
 .brand:hover .brand-seal {
@@ -1052,9 +1001,10 @@ main {
 
 .not-found .code {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 18vw, 7.5rem);
+  font-family: var(--font-script);
+  font-size: clamp(5rem, 20vw, 8.5rem);
   font-weight: 400;
+  line-height: 1.1;
   line-height: 1;
   color: var(--accent);
 }
@@ -1366,12 +1316,8 @@ main {
     gap: 0.4rem;
   }
 
-  .brand-main {
-    font-size: 1.36rem;
-  }
-
-  .brand-alt {
-    font-size: 1.3rem;
+  .brand-text {
+    font-size: 1.5rem;
   }
 
   .brand-seal {
@@ -1595,12 +1541,8 @@ main {
     gap: 0.3rem;
   }
 
-  .brand-main {
-    font-size: 1.24rem;
-  }
-
-  .brand-alt {
-    font-size: 1.18rem;
+  .brand-text {
+    font-size: 1.36rem;
   }
 
   .brand-seal {
