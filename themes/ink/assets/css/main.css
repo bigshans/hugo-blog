@@ -1362,7 +1362,16 @@ main {
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   transition: color 0.2s ease;
+}
+
+.footer-links svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
 }
 
 .footer-links a:hover {
