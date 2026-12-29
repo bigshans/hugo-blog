@@ -53,6 +53,12 @@ copyright = "bigshans"
   identifier = "tags"
   url = "/tags/"
 
+[[menu.main]]
+  name = "分类"
+  weight = 40
+  identifier = "categories"
+  url = "/categories/"
+
 [params]
   description = "记录技术、阅读与生活。"
   author = "bigshans"

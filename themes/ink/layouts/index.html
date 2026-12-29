@@ -9,9 +9,9 @@
       <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
       <p class="masthead-sub">Notes on code, books &amp; everyday life.</p>
       <ul class="masthead-stats">
-        <li><span class="stat-num">{{ len $posts }}</span><span class="stat-label">文章</span></li>
-        <li><span class="stat-num">{{ len site.Taxonomies.tags }}</span><span class="stat-label">标签</span></li>
-        <li><span class="stat-num">{{ len site.Taxonomies.categories }}</span><span class="stat-label">分类</span></li>
+        <li><a href="{{ "post/" | relURL }}"><span class="stat-num">{{ len $posts }}</span><span class="stat-label">文章</span></a></li>
+        <li><a href="{{ "tags/" | relURL }}"><span class="stat-num">{{ len site.Taxonomies.tags }}</span><span class="stat-label">标签</span></a></li>
+        <li><a href="{{ "categories/" | relURL }}"><span class="stat-num">{{ len site.Taxonomies.categories }}</span><span class="stat-label">分类</span></a></li>
       </ul>
     </div>
     {{- with $latest }}

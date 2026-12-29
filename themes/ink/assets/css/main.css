@@ -521,10 +521,16 @@ main {
   padding: 0;
 }
 
-.masthead-stats li {
+.masthead-stats li a {
   display: inline-flex;
   align-items: baseline;
   gap: 0.3rem;
+  transition: color 0.2s ease;
+}
+
+.masthead-stats li a:hover .stat-num,
+.masthead-stats li a:hover .stat-label {
+  color: var(--accent);
 }
 
 .masthead-stats .stat-num {
@@ -1633,8 +1639,8 @@ main {
   }
 
     .site-nav {
-    gap: 0.85rem;
-    font-size: 0.88rem;
+    gap: 0.7rem;
+    font-size: 0.84rem;
   }
 
   .site-nav a {
