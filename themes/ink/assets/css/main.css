@@ -467,117 +467,16 @@ main {
   flex: none;
   width: 116px;
   transform-origin: center bottom;
-  animation: mascot-float 6s ease-in-out infinite;
-  filter: drop-shadow(0 10px 14px rgba(31, 29, 26, 0.12));
+  animation: mascot-float 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 12px 16px rgba(31, 29, 26, 0.16));
 }
 
-.mascot svg {
+.mascot img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-}
-
-.mascot .hair {
-  fill: var(--ink);
-}
-
-.mascot .hair-shine {
-  stroke: var(--bg);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  opacity: 0.45;
-}
-
-.mascot .blouse {
-  fill: var(--bg);
-  stroke: var(--ink);
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-}
-
-.mascot .line {
-  stroke: var(--ink);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-.mascot .skin {
-  fill: #fbe9dc;
-  stroke: #2b2724;
-  stroke-width: 2.2;
-}
-
-.mascot .skin-neck {
-  fill: #f0d6c4;
-  stroke: #2b2724;
-  stroke-width: 2.2;
-}
-
-.mascot .eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mascot-blink 5.6s infinite;
-}
-
-.mascot .eye-white {
-  fill: #ffffff;
-  stroke: #241c18;
-  stroke-width: 2;
-}
-
-.mascot .iris {
-  fill: #7a5240;
-}
-
-.mascot .pupil {
-  fill: #241a16;
-}
-
-.mascot .eye-glint {
-  fill: #ffffff;
-}
-
-.mascot .lash {
-  stroke: #241c18;
-  stroke-width: 2.8;
-  stroke-linecap: round;
-}
-
-.mascot .brow {
-  stroke: #4a3d36;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.mascot .nose {
-  stroke: #c98f7c;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.mascot .mouth {
-  stroke: #2b2724;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-.mascot .blush {
-  fill: #e08a70;
-  opacity: 0.45;
-}
-
-.mascot .ribbon {
-  fill: var(--accent);
-}
-
-.mascot .ribbon-knot {
-  fill: color-mix(in srgb, var(--accent) 82%, #2b1010);
-}
-
-.mascot .ribbon-tail {
-  fill: var(--accent);
-  opacity: 0.85;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 @keyframes mascot-float {
@@ -587,18 +486,6 @@ main {
   }
   50% {
     transform: translateY(-4px);
-  }
-}
-
-@keyframes mascot-blink {
-  0%,
-  44%,
-  50%,
-  100% {
-    transform: scaleY(1);
-  }
-  47% {
-    transform: scaleY(0.08);
   }
 }
 
@@ -1022,6 +909,20 @@ main {
 
 .prose blockquote p {
   margin: 0.6em 0;
+}
+
+.prose .poem {
+  margin: 1.6rem 0 1.9rem;
+  line-height: 2.05;
+  letter-spacing: 0.02em;
+}
+
+.prose .poem p {
+  margin: 0 0 1.2em;
+}
+
+.prose .poem p:last-child {
+  margin-bottom: 0;
 }
 
 .prose hr {
@@ -1671,7 +1572,7 @@ main {
   }
 
   .mascot {
-    width: 86px;
+    width: 90px;
   }
 
   .masthead .masthead-desc {
@@ -1886,8 +1787,7 @@ main {
   }
 
   body::before,
-  .mascot,
-  .mascot .eye {
+  .mascot {
     animation: none !important;
   }
 }
