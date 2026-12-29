@@ -8,8 +8,10 @@
         {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
         {{- if eq .URL "/" }}
           {{- $active = $.IsHome }}
-        {{- else if or (eq $.RelPermalink .URL) (hasPrefix $.RelPermalink .URL) }}
+        {{- else if eq $.RelPermalink .URL }}
           {{- $active = true }}
+        {{- else }}
+          {{- $active = false }}
         {{- end }}
       <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{- end }}
