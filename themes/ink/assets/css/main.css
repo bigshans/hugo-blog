@@ -278,20 +278,15 @@ main {
   background: var(--accent);
 }
 
-.masthead h1 {
-  margin: 1rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 6vw, 2.9rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.masthead p {
-  margin: 0.85rem 0 0;
+.masthead .masthead-desc {
+  margin: 0.9rem 0 0;
   max-width: 32rem;
   color: var(--ink-2);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
+}
+
+.masthead .masthead-desc::first-letter {
+  color: var(--ink);
 }
 
 /* Post list --------------------------------------------------------------- */
@@ -340,6 +335,22 @@ main {
   background-size: 100% 1px;
 }
 
+.post-entry {
+  min-width: 0;
+}
+
+.post-summary {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* Archive & taxonomy ------------------------------------------------------ */
 
 .page-head {
@@ -350,7 +361,7 @@ main {
 .page-head h1 {
   margin: 0.8rem 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 5vw, 2.35rem);
+  font-size: clamp(1.6rem, 5vw, 2.35rem);
   line-height: 1.25;
 }
 
@@ -475,7 +486,7 @@ main {
 .post-header h1 {
   margin: 1rem 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 5.2vw, 2.45rem);
+  font-size: clamp(1.55rem, 5.2vw, 2.45rem);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.005em;
@@ -561,9 +572,9 @@ main {
 /* Prose ------------------------------------------------------------------- */
 
 .prose {
-  padding-top: 2rem;
-  font-size: 1.0625rem;
-  line-height: 1.9;
+  padding-top: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.78;
   overflow-wrap: break-word;
 }
 
@@ -572,7 +583,7 @@ main {
 }
 
 .prose p {
-  margin: 1.35em 0;
+  margin: 1.05em 0;
 }
 
 .prose h2,
@@ -585,18 +596,18 @@ main {
 }
 
 .prose h2 {
-  margin: 2.75rem 0 1rem;
-  font-size: 1.52rem;
+  margin: 2.2rem 0 0.8rem;
+  font-size: 1.4rem;
 }
 
 .prose h3 {
-  margin: 2.1rem 0 0.75rem;
-  font-size: 1.24rem;
+  margin: 1.7rem 0 0.6rem;
+  font-size: 1.18rem;
 }
 
 .prose h4 {
-  margin: 1.8rem 0 0.6rem;
-  font-size: 1.08rem;
+  margin: 1.4rem 0 0.5rem;
+  font-size: 1.04rem;
 }
 
 .prose a {
@@ -619,12 +630,12 @@ main {
 
 .prose ul,
 .prose ol {
-  margin: 1.2em 0;
-  padding-left: 1.5em;
+  margin: 1em 0;
+  padding-left: 1.45em;
 }
 
 .prose li {
-  margin: 0.35em 0;
+  margin: 0.28em 0;
 }
 
 .prose li::marker {
@@ -632,7 +643,7 @@ main {
 }
 
 .prose blockquote {
-  margin: 1.7rem 0;
+  margin: 1.4rem 0;
   padding: 0.1rem 0 0.1rem 1.15rem;
   border-left: 2px solid var(--accent);
   color: var(--ink-2);
@@ -654,7 +665,7 @@ main {
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 1.8rem auto;
+  margin: 1.5rem auto;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
@@ -686,7 +697,7 @@ main {
 
 /* Code blocks */
 .prose pre {
-  margin: 1.7rem 0;
+  margin: 1.4rem 0;
   padding: 1rem 1.15rem;
   overflow-x: auto;
   background: var(--code-bg);
@@ -708,7 +719,7 @@ main {
 
 .highlight {
   position: relative;
-  margin: 1.7rem 0;
+  margin: 1.4rem 0;
   background: var(--code-bg);
   border: 1px solid var(--code-border);
   border-radius: 10px;
@@ -748,11 +759,18 @@ main {
   border-color: var(--accent);
 }
 
+@media (hover: none) {
+  .copy-btn {
+    opacity: 0.85;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
 /* Tables */
 .prose table {
   display: block;
   width: 100%;
-  margin: 1.7rem 0;
+  margin: 1.4rem 0;
   overflow-x: auto;
   border-collapse: collapse;
   font-size: 0.92rem;
@@ -1209,19 +1227,50 @@ main {
 
 /* Responsive -------------------------------------------------------------- */
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   :root {
     --gutter: 1.15rem;
   }
 
   .header-inner {
-    gap: 1rem;
-    padding: 1.15rem 0;
+    gap: 0.75rem;
+    padding: 0.9rem 0;
+  }
+
+  .brand {
+    font-size: 1.02rem;
   }
 
   .site-nav {
-    gap: 1rem;
-    font-size: 0.86rem;
+    gap: 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .site-nav a {
+    padding: 0.45rem 0;
+  }
+
+  .site-nav a[aria-current="page"]::after {
+    bottom: 0.25rem;
+  }
+
+  .theme-toggle {
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  main {
+    padding-top: 2.25rem;
+  }
+
+  .masthead {
+    padding-bottom: 1.75rem;
+  }
+
+  .masthead .masthead-desc {
+    margin-top: 0.7rem;
+    font-size: 1rem;
   }
 
   .post-list > li,
@@ -1231,17 +1280,189 @@ main {
     padding: 0.95rem 0;
   }
 
+  .post-link {
+    font-size: 1.08rem;
+  }
+
+  .post-summary {
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .page-head h1 {
+    margin-top: 0.6rem;
+  }
+
+  .archive-year {
+    margin-top: 1.75rem;
+  }
+
+  .post-header {
+    padding-bottom: 1.35rem;
+  }
+
+  .post-header h1 {
+    margin-top: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .post-meta {
+    font-size: 0.72rem;
+  }
+
+  .toc {
+    margin-top: 1.5rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.86rem;
+  }
+
+  .toc summary {
+    padding: 0.2rem 0;
+  }
+
+  .toc ul {
+    padding-left: 0.75rem;
+  }
+
+  .toc li {
+    margin: 0.1rem 0;
+  }
+
   .prose {
-    font-size: 1.02rem;
-    line-height: 1.85;
+    padding-top: 1.5rem;
+    font-size: 0.98rem;
+    line-height: 1.78;
+  }
+
+  .prose h2 {
+    margin: 1.9rem 0 0.7rem;
+    font-size: 1.28rem;
+  }
+
+  .prose h3 {
+    margin: 1.5rem 0 0.55rem;
+    font-size: 1.12rem;
+  }
+
+  .prose h4 {
+    font-size: 1rem;
+  }
+
+  /* Full-bleed scrollable code blocks and tables on small screens */
+  .highlight,
+  .prose table {
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .highlight pre {
+    padding: 0.95rem var(--gutter);
+    font-size: 0.8rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .copy-btn {
+    top: 0.45rem;
+    right: 0.55rem;
+  }
+
+  .prose table {
+    font-size: 0.86rem;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .prose th:first-child,
+  .prose td:first-child {
+    padding-left: var(--gutter);
+  }
+
+  .prose th:last-child,
+  .prose td:last-child {
+    padding-right: var(--gutter);
+  }
+
+  .prose img {
+    margin: 1.25rem auto;
+  }
+
+  .prose blockquote {
+    margin: 1.25rem 0;
+    padding-left: 0.9rem;
+  }
+
+  .prose .footnotes {
+    font-size: 0.84rem;
+  }
+
+  .post-footer {
+    margin-top: 2.75rem;
   }
 
   .post-nav {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .post-nav a {
+    padding: 0.85rem 1rem;
   }
 
   .post-nav a.next {
     text-align: left;
+  }
+
+  .pagination {
+    margin-top: 2rem;
+  }
+
+  .pagination a {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .footer-inner {
+    padding: 1.25rem 0 2.25rem;
+  }
+
+  .terms {
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .terms a {
+    padding: 0.4rem 0.75rem;
+  }
+
+  .not-found {
+    padding: 3rem 0 1rem;
+  }
+
+  .not-found a.home-link {
+    padding: 0.6rem 1.3rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 0.95rem;
+  }
+
+  .site-nav {
+    gap: 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
   }
 }
 

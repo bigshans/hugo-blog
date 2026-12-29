@@ -9,7 +9,7 @@ hasCJKLanguage = true
 copyright = "bigshans"
 
 [pagination]
-  pagerSize = 12
+  pagerSize = 10
 
 [services.rss]
   limit = 50
@@ -54,7 +54,6 @@ copyright = "bigshans"
   url = "/tags/"
 
 [params]
-  brand = "Bigshans"
   description = "记录技术、阅读与生活。"
   author = "bigshans"
   since = "2020"

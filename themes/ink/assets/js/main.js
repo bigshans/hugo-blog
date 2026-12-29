@@ -24,6 +24,13 @@
     });
   }
 
+  /* Collapse the table of contents on small screens --------------------- */
+  document.querySelectorAll(".toc[open]").forEach(function (toc) {
+    if (window.matchMedia("(max-width: 640px)").matches) {
+      toc.open = false;
+    }
+  });
+
   /* Copy buttons for code blocks ----------------------------------------- */
   document.querySelectorAll(".highlight").forEach(function (block) {
     var code = block.querySelector("pre code");

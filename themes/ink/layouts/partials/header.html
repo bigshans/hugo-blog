@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}">{{ site.Params.brand | default site.Title }}</a>
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}">{{ site.Title }}</a>
     <nav class="site-nav" aria-label="主导航">
       {{- range site.Menus.main }}
         {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}

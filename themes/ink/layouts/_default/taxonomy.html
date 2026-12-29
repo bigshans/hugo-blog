@@ -6,6 +6,6 @@
     <p class="count">共 {{ len .Pages }} 篇</p>
   </header>
   <div style="margin-top:.5rem">
-    {{- partial "post-list.html" .Pages }}
+    {{- partial "post-list.html" (dict "pages" .Pages) }}
   </div>
 {{ end }}

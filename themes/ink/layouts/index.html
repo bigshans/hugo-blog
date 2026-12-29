@@ -2,16 +2,15 @@
   {{- if eq .Paginator.PageNumber 1 }}
   <section class="masthead">
     <p class="eyebrow">{{ with site.Params.since }}Since {{ . }}{{ else }}Blog{{ end }}</p>
-    <h1>{{ site.Title }}</h1>
     {{- with site.Params.description }}
-    <p>{{ . }}</p>
+    <p class="masthead-desc">{{ . }}</p>
     {{- end }}
   </section>
   {{- end }}
 
   {{- $pages := .Paginator.Pages }}
   <div{{ if eq .Paginator.PageNumber 1 }}{{ else }} style="padding-top:2.25rem"{{ end }}>
-    {{- partial "post-list.html" $pages }}
+    {{- partial "post-list.html" (dict "pages" $pages "summary" true) }}
   </div>
 
   {{- partial "pagination.html" . }}

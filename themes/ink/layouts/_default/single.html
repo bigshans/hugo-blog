@@ -22,8 +22,8 @@
       </div>
     </header>
 
-    {{- if and .Fragments.Headings (or .Params.toc (gt .WordCount 1500)) }}
-    <details class="toc">
+    {{- if and .Fragments.Headings (not (eq .Params.toc false)) }}
+    <details class="toc" open>
       <summary>目录</summary>
       {{ .TableOfContents }}
     </details>
