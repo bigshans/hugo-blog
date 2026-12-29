@@ -6,49 +6,15 @@
     <p class="count">共 {{ len .Data.Terms }} 个</p>
   </header>
 
-  {{- $core := slice -}}
-  {{- $mid := slice -}}
-  {{- $tail := slice -}}
-  {{- range .Data.Terms.ByCount }}
-    {{- if ge .Count 10 }}
-      {{- $core = $core | append . -}}
-    {{- else if ge .Count 3 }}
-      {{- $mid = $mid | append . -}}
-    {{- else }}
-      {{- $tail = $tail | append . -}}
+  <ol class="term-index">
+    {{- range .Data.Terms.ByCount }}
+    <li>
+      <a href="{{ .Page.RelPermalink }}">
+        <span class="term-name">{{ .Page.LinkTitle }}</span>
+        <span class="term-dots" aria-hidden="true"></span>
+        <span class="term-count">{{ .Count }}</span>
+      </a>
+    </li>
     {{- end }}
-  {{- end }}
-
-  {{- if $core }}
-  <section class="term-group term-core">
-    <h2>核心</h2>
-    <ul class="terms terms-core">
-      {{- range $core }}
-      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<sup>{{ .Count }}</sup></a></li>
-      {{- end }}
-    </ul>
-  </section>
-  {{- end }}
-
-  {{- if $mid }}
-  <section class="term-group term-common">
-    <h2>常用</h2>
-    <ul class="terms terms-common">
-      {{- range $mid }}
-      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<sup>{{ .Count }}</sup></a></li>
-      {{- end }}
-    </ul>
-  </section>
-  {{- end }}
-
-  {{- if $tail }}
-  <section class="term-group term-tail">
-    <h2>其他</h2>
-    <ul class="terms terms-tail">
-      {{- range sort $tail "Page.LinkTitle" }}
-      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<sup>{{ .Count }}</sup></a></li>
-      {{- end }}
-    </ul>
-  </section>
-  {{- end }}
+  </ol>
 {{ end }}
