@@ -740,15 +740,15 @@ main {
 .archive-year {
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
-  gap: 1.25rem 2rem;
+  gap: 1rem 2rem;
   align-items: start;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
 }
 
 .archive-year:first-child {
-  margin-top: 1.75rem;
+  margin-top: 1.35rem;
   border-top: 0;
   padding-top: 0;
 }
@@ -782,8 +782,13 @@ main {
   min-width: 0;
 }
 
+.archive-year li {
+  padding: 0.7rem 0;
+}
+
 .archive-year li:last-child {
   border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .term-index {
@@ -1956,14 +1961,22 @@ main.post-main .wrap {
 
   .archive-year {
     grid-template-columns: 1fr;
-    gap: 0.5rem;
-    margin-top: 1.75rem;
-    padding-top: 1.25rem;
+    gap: 0.45rem;
+    margin-top: 1.35rem;
+    padding-top: 1rem;
   }
 
   .archive-year:first-child {
-    margin-top: 1.5rem;
+    margin-top: 1.1rem;
     padding-top: 0;
+  }
+
+  .archive-year li {
+    padding: 0.6rem 0;
+  }
+
+  .archive-year li:last-child {
+    padding-bottom: 0;
   }
 
   .archive-year-head {
