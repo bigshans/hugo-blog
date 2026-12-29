@@ -1,7 +1,6 @@
 ---
 title: "CSS 三栏布局"
 date: 2023-01-10T09:27:35+08:00
-markup: pandoc
 draft: false
 categories:
 - 前端

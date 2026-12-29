@@ -1,0 +1,16 @@
+{{- $pag := .Paginator -}}
+{{- if gt $pag.TotalPages 1 }}
+<nav class="pagination" aria-label="分页">
+  {{- if $pag.HasPrev }}
+  <a href="{{ $pag.Prev.URL }}" rel="prev">← 上一页</a>
+  {{- else }}
+  <span class="pager-placeholder"></span>
+  {{- end }}
+  <span class="pager-status">{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</span>
+  {{- if $pag.HasNext }}
+  <a href="{{ $pag.Next.URL }}" rel="next">下一页 →</a>
+  {{- else }}
+  <span class="pager-placeholder"></span>
+  {{- end }}
+</nav>
+{{- end }}

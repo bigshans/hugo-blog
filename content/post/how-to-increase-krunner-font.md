@@ -1,7 +1,6 @@
 ---
 title: "如何放大 Krunner 的字体"
 date: 2022-11-13T23:16:38+08:00
-markup: pandoc
 draft: false
 categories:
 - 解决方案

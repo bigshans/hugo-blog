@@ -1,0 +1,23 @@
+{{ define "main" }}
+  {{- $isArchive := eq .Section "post" }}
+  {{- $title := cond $isArchive "归档" .Title }}
+  <header class="page-head">
+    <p class="eyebrow">{{ cond $isArchive "Archive" "Section" }}</p>
+    <h1>{{ $title }}</h1>
+    <p class="count">共 {{ len .Pages }} 篇</p>
+  </header>
+
+  {{- range .Pages.GroupByDate "2006" }}
+  <section class="archive-year">
+    <h2>{{ .Key }}</h2>
+    <ul>
+      {{- range .Pages }}
+      <li>
+        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+        <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+{{ end }}

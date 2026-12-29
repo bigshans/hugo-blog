@@ -1,7 +1,6 @@
 ---
 title: "谈谈 RPA"
 date: 2023-02-15T18:27:32+08:00
-markup: pandoc
 draft: false
 categories:
 - 编程随笔

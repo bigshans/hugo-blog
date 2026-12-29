@@ -1,0 +1,66 @@
+{{ define "main" }}
+  <article class="post">
+    <header class="post-header">
+      {{- if or (.GetTerms "categories") .Params.categories }}
+      <div class="post-kicker">
+        {{- range .GetTerms "categories" }}
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+      <h1>{{ .Title }}</h1>
+      <div class="post-meta">
+        <span>{{ .Date.Format "2006-01-02" }}</span>
+        {{- if .WordCount }}
+        <span>{{ .WordCount }} 字</span>
+        <span>{{ .ReadingTime }} 分钟</span>
+        {{- end }}
+        {{- $last := .Lastmod.Format "2006-01-02" }}
+        {{- if and (ne $last (.Date.Format "2006-01-02")) (not .Lastmod.IsZero) }}
+        <span>更新于 {{ $last }}</span>
+        {{- end }}
+      </div>
+    </header>
+
+    {{- if and .Fragments.Headings (or .Params.toc (gt .WordCount 1500)) }}
+    <details class="toc">
+      <summary>目录</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{- end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{- if or (.GetTerms "tags") .PrevInSection .NextInSection }}
+    <footer class="post-footer">
+      {{- with .GetTerms "tags" }}
+      <ul class="tag-list">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- if or .PrevInSection .NextInSection }}
+      <nav class="post-nav" aria-label="相邻文章">
+        {{- with .PrevInSection }}
+        <a class="prev" href="{{ .RelPermalink }}">
+          <span class="nav-label">← 上一篇</span>
+          <span class="nav-title">{{ .Title }}</span>
+        </a>
+        {{- else }}
+        <span></span>
+        {{- end }}
+        {{- with .NextInSection }}
+        <a class="next" href="{{ .RelPermalink }}">
+          <span class="nav-label">下一篇 →</span>
+          <span class="nav-title">{{ .Title }}</span>
+        </a>
+        {{- end }}
+      </nav>
+      {{- end }}
+    </footer>
+    {{- end }}
+  </article>
+{{ end }}

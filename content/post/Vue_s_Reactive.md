@@ -1,7 +1,6 @@
 ---
 title: "Vue 的响应式原理"
 date: 2026-03-04T19:46:28+08:00
-markup: pandoc
 draft: false 
 categories:
 - Vue

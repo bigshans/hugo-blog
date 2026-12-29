@@ -1,0 +1,11 @@
+{{ define "main" }}
+  {{- $label := partial "taxonomy-label.html" . }}
+  <header class="page-head">
+    <p class="eyebrow">{{ $label }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="count">共 {{ len .Pages }} 篇</p>
+  </header>
+  <div style="margin-top:.5rem">
+    {{- partial "post-list.html" .Pages }}
+  </div>
+{{ end }}

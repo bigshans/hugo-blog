@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      © {{ with site.Params.since }}{{ . }}–{{ end }}{{ now.Year }} {{ site.Params.author | default site.Title }}
+    </span>
+    <span class="footer-links">
+      <a href="{{ "index.xml" | relURL }}" target="_blank" rel="noopener">RSS</a>
+      {{- with site.Params.github }}
+      <a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>
+      {{- end }}
+    </span>
+  </div>
+</footer>

@@ -1,8 +1,8 @@
 ---
+mathjax: true
 title: Tensorflow 入门之数学基础
 date: 2021-10-18T16:06:11+08:00
 draft: false
-markup: pandoc
 tags:
 - 机器学习
 - Tensorflow

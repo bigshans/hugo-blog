@@ -1,7 +1,6 @@
 ---
 title: "修复plasma全局快捷键无法设置"
 date: 2023-02-04T20:22:00+08:00
-markup: pandoc
 draft: false
 categories:
 - Linux

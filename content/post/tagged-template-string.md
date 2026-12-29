@@ -2,7 +2,6 @@
 title: "JavaScript 的标签模板字符串"
 date: 2022-12-16T10:49:05+08:00
 lastmod: 2022-12-16T03:28:49Z
-markup: pandoc
 draft: false
 categories:
 - JavaScript

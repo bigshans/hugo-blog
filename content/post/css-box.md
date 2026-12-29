@@ -1,7 +1,6 @@
 ---
 title: "CSS 盒子模型"
 date: 2023-01-13T09:27:13+08:00
-markup: pandoc
 draft: false
 categories:
 - 前端

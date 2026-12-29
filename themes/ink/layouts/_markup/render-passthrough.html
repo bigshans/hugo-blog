@@ -1,0 +1,5 @@
+{{- if .Page.Params.mathjax -}}
+  {{- if eq .Type "block" -}}\[{{ .Inner }}\]{{- else -}}\({{ .Inner }}\){{- end -}}
+{{- else -}}
+  {{- if eq .Type "block" -}}$${{ .Inner }}$${{- else -}}${{ .Inner }}${{- end -}}
+{{- end -}}

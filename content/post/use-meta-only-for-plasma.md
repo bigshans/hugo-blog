@@ -1,7 +1,6 @@
 ---
 title: "在 plasma 上使用 Meta 打开开始菜单"
 date: 2024-05-03T13:38:44+08:00
-markup: pandoc
 draft: false
 categories:
 - Linux

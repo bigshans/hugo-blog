@@ -1,7 +1,6 @@
 ---
 title: "在 Node 上使用 FabricJs"
 date: 2024-03-24T23:18:40+08:00
-markup: pandoc
 draft: false
 categories:
 - Node

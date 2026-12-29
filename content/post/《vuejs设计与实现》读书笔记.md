@@ -1,7 +1,6 @@
 ---
 title: "《Vuejs设计与实现》读书笔记"
 date: 2023-01-08T13:37:21+08:00
-markup: pandoc
 draft: false
 categories:
 - 笔记

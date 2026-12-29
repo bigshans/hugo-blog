@@ -1,7 +1,6 @@
 ---
 title: "如何使用 adb 将 Betterfox 安装到 Firefox Android 上"
 date: 2023-12-29T21:02:43+08:00
-markup: pandoc
 draft: false
 category:
 - software

@@ -2,7 +2,6 @@
 title: "用 node 实现一个简单的 http 代理"
 date: 2022-12-12T22:52:19+08:00
 lastmod: 2022-12-15T03:59:33Z
-markup: pandoc
 draft: false
 categories:
 - Node

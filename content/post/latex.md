@@ -1,8 +1,8 @@
 ---
+mathjax: true
 title: latex 部分常用公式代码
 date: 2018-12-26 15:46:18
 copyright: true
-markup: pandoc
 tags:
 - Latex
 - Emacs

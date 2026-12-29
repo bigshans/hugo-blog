@@ -1,0 +1,8 @@
+<ul class="post-list">
+  {{- range . }}
+  <li>
+    <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </li>
+  {{- end }}
+</ul>

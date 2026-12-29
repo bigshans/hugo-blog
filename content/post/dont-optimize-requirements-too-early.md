@@ -1,7 +1,6 @@
 ---
 title: "不要过早地优化需求"
 date: 2023-03-13T14:34:09+08:00
-markup: pandoc
 draft: false
 categories:
 - 编程随笔

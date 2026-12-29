@@ -1,4 +1,5 @@
 ---
+mathjax: true
 title: 使用 Tensorflow 极简实现线性回归
 date: 2021-11-05T11:27:46+08:00
 mark: pandoc

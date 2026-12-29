@@ -1,7 +1,6 @@
 ---
 title: "使用 pnpm 管理 monorepo"
 date: 2024-05-03T13:50:38+08:00
-markup: pandoc
 draft: false
 categories:
 - 包管理器

@@ -1,0 +1,4 @@
+name = "ink"
+license = "MIT"
+description = "A quiet, typographic Hugo theme."
+min_version = "0.146.0"

@@ -2,7 +2,6 @@
 title: "使用 coc 配置 @delance/runtime"
 date: 2024-02-16T10:16:38+08:00
 lastmod: 2024-03-01T15:33:27Z
-markup: pandoc
 draft: false
 category:
 - vim

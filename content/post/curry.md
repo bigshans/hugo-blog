@@ -1,7 +1,6 @@
 ---
 title: "函数柯里化"
 date: 2023-10-14T11:52:10+08:00
-markup: pandoc
 draft: false
 categories:
 - JavaScript

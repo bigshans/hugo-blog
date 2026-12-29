@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}">
+  <head>
+    {{- partial "head.html" . -}}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    {{- partial "header.html" . -}}
+    <main id="main">
+      <div class="wrap">
+        {{- block "main" . }}{{ end -}}
+      </div>
+    </main>
+    {{- partial "footer.html" . -}}
+    {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  </body>
+</html>

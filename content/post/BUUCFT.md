@@ -1,7 +1,6 @@
 ---
 title: "BUUCFT 题解"
 date: 2023-07-23T08:19:53+08:00
-markup: pandoc
 draft: false
 categories:
 - BUUCFT

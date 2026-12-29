@@ -1,7 +1,6 @@
 ---
 title: "TCP 的握手和挥手"
 date: 2023-02-23T10:46:04+08:00
-markup: pandoc
 draft: false
 categories:
 - 网络

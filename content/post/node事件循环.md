@@ -2,7 +2,6 @@
 title: "Node 事件循环"
 date: 2023-02-09T13:35:35+08:00
 lastmod: 2023-03-16T02:58:06Z
-markup: pandoc
 draft: false
 categories:
 - Node

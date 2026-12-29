@@ -1,4 +1,5 @@
 ---
+mathjax: true
 title: TypeScript 类型体操之斐波那契
 date: 2021-12-17T15:26:50+08:00
 draft: false

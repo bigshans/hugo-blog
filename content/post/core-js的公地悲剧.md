@@ -1,7 +1,6 @@
 ---
 title: "core-js 的公地悲剧"
 date: 2023-02-16T00:34:50+08:00
-markup: pandoc
 draft: false
 categories:
 - 编程随笔

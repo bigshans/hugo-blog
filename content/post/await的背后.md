@@ -1,7 +1,6 @@
 ---
 title: "await 的背后"
 date: 2022-12-15T21:49:39+08:00
-markup: pandoc
 draft: false
 categories:
 - Node

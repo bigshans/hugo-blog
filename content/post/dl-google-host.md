@@ -1,7 +1,6 @@
 ---
 title: "修改 hosts 加速访问 dl.google.com"
 date: 2024-01-28T21:38:15+08:00
-markup: pandoc
 draft: false
 category:
 - 解决方案

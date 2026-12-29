@@ -1,7 +1,6 @@
 ---
 title: "添加以词定字与汉字部件拆字反查到 Rime 中"
 date: 2024-08-04T14:41:07+08:00
-markup: pandoc
 draft: true
 tags:
  - Rime

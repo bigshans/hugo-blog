@@ -1,0 +1,7 @@
+{{- $label := .Title -}}
+{{- if eq .Data.Singular "tag" -}}
+  {{- $label = "标签" -}}
+{{- else if eq .Data.Singular "category" -}}
+  {{- $label = "分类" -}}
+{{- end -}}
+{{- return $label -}}

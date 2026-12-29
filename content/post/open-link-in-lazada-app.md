@@ -1,7 +1,6 @@
 ---
 title: "在 Lazada App 里面打开链接"
 date: 2023-02-28T17:57:44+08:00
-markup: pandoc
 draft: false
 categories:
 - 爬虫

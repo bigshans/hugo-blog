@@ -2,7 +2,6 @@
 title: "重装 arch"
 date: 2023-02-26T14:01:31+08:00
 modtime: 2023-02-27T15:16:43Z
-markup: pandoc
 draft: false
 categories:
 - Linux

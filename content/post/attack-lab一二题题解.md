@@ -1,7 +1,6 @@
 ---
 title: "Attack Lab 一二题题解"
 date: 2023-03-12T22:15:45+08:00
-markup: pandoc
 draft: false
 categories:
 - 编程随笔

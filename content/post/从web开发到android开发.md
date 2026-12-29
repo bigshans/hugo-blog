@@ -1,7 +1,6 @@
 ---
 title: "从 Web 开发到 Android 开发"
 date: 2022-12-04T16:59:11+08:00
-markup: pandoc
 draft: true
 categories:
 - Android 开发
