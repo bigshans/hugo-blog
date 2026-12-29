@@ -15,6 +15,7 @@
       </div>
     </main>
     {{- partial "footer.html" . -}}
+    {{- partial "mascot.html" . -}}
     {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
   </body>
