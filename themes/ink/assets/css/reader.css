@@ -1,0 +1,237 @@
+/* ==========================================================================
+   ink — article page furniture
+   Mirrors the homepage's editorial system: mono eyebrow, serif title,
+   hairline separators, one brick-red accent. Geometry is identical
+   in light and dark; only inherited tokens colour it.
+   Prose typography (measure 43rem, 1.78 rhythm) is deliberately untouched.
+   ========================================================================== */
+
+/* Page head --------------------------------------------------------------- */
+
+.post-header {
+  padding: 1.9rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+.post-eyebrow::before {
+  align-self: center;
+  flex: none;
+  margin-right: 0;
+  background: var(--accent);
+}
+
+.post-eyebrow-cats {
+  color: var(--accent);
+}
+
+.post-eyebrow a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.post-eyebrow a:hover {
+  opacity: 0.7;
+}
+
+/* Title row: title takes the remaining width and wraps naturally; the meta
+   block stays pinned to the top-right, aligned to the title's first baseline.
+   Left edge stays flush with the 43rem prose column; width is capped at
+   measure + 6rem so the row fills the line without bleeding to the gutter. */
+.post-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+  max-width: calc(var(--measure) + 6rem);
+  margin-top: 1rem;
+}
+
+.post-header h1 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.9rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.post-title-meta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.post-title-meta > * + *::before {
+  content: "·";
+  margin-right: 0.65rem;
+  color: var(--line-strong);
+}
+
+/* Meta / tag row ---------------------------------------------------------- */
+
+.post-meta {
+  align-items: center;
+  gap: 0.55rem 1rem;
+  margin-top: 1.2rem;
+}
+
+.post-meta > * + *::before {
+  content: none;
+}
+
+.post-meta:empty {
+  display: none;
+}
+
+.post-meta-tags {
+  gap: 0.4rem;
+}
+
+.post-meta-tags a {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 1000px) {
+  .post-title-row {
+    display: block;
+    max-width: none;
+  }
+
+  .post-header h1 {
+    margin: 0;
+  }
+
+  .post-title-meta {
+    justify-content: flex-start;
+    gap: 0.3rem 0.5rem;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-header {
+    padding-top: 1.35rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .post-header h1 {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+    line-height: 1.3;
+  }
+}
+
+/* Table of contents: flat editorial hairlines, no glass card -------------- */
+
+.toc {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.toc summary {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.toc summary::before {
+  content: "＋";
+  color: var(--accent);
+}
+
+.toc[open] summary::before {
+  content: "－";
+}
+
+.toc ul {
+  border-left-color: var(--line-strong);
+}
+
+.post-toc-label {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.7rem;
+}
+
+/* Footer / adjacent posts ------------------------------------------------- */
+
+.post-finial {
+  margin-top: 2.2rem;
+}
+
+.post-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.post-nav {
+  gap: 1.4rem;
+  margin-top: 0;
+}
+
+.post-nav a {
+  padding: 0.95rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: border-color 0.2s ease;
+}
+
+.post-nav a:hover {
+  border-top-color: var(--accent);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.post-nav .nav-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .post-nav {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .post-nav a.next {
+    text-align: left;
+  }
+}

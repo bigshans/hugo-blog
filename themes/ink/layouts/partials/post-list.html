@@ -1,10 +1,11 @@
 {{- $pages := .pages -}}
 {{- $summary := .summary | default false -}}
-<ul class="post-list">
+{{- $variant := .variant | default "plain" -}}
+<ul class="post-list{{ if eq $variant "term" }} term-post-list{{ end }}">
   {{- range $i, $p := $pages }}
   <li data-reveal style="--d: {{ mul (mod $i 6) 40 }}ms">
-    <time class="post-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
     <div class="post-entry">
+      <time class="post-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
       <a class="post-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
       {{- if $summary }}
       {{- $text := $p.Summary | plainify | htmlUnescape | chomp }}

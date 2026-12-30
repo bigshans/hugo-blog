@@ -1,7 +1,10 @@
 {{ define "main" }}
   {{- $label := partial "taxonomy-label.html" . }}
+  {{- $eyebrow := .Data.Singular | title -}}
+  {{- if eq .Data.Singular "tag" }}{{ $eyebrow = "Tags" }}{{ end -}}
+  {{- if eq .Data.Singular "category" }}{{ $eyebrow = "Categories" }}{{ end -}}
   <header class="page-head">
-    <p class="eyebrow">Taxonomy</p>
+    <p class="eyebrow">{{ $eyebrow }}</p>
     <h1>{{ $label }}</h1>
     <p class="count">共 {{ len .Data.Terms }} 个</p>
   </header>

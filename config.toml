@@ -61,6 +61,8 @@ copyright = "bigshans"
 
 [params]
   description = "记录技术、阅读与生活。"
+  # 首页大标题。可写 HTML：用 <span class="mark">…</span> 标记要高亮成砖红色的片段。
+  tagline = '记录技术、阅读<span class="mark">与生活</span>。'
   author = "bigshans"
   since = "2020"
   github = "https://github.com/bigshans"

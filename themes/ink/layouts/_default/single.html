@@ -1,24 +1,38 @@
 {{ define "main" }}
-  {{- $hasToc := and .Fragments.Headings (not (eq .Params.toc false)) -}}
   {{- $toc := "" -}}
-  {{- if $hasToc }}{{ $toc = .TableOfContents }}{{ end -}}
+  {{- if not (eq .Params.toc false) }}{{ $toc = .TableOfContents }}{{ end -}}
+  {{- $linkCount := strings.Count "<li>" $toc -}}
+  {{- $hasToc := and (ge $linkCount 2) (not (eq .Params.toc false)) -}}
 
   <div class="post-layout{{ if $hasToc }} has-toc{{ end }}">
     <article class="post">
       <header class="post-header">
-        <h1>{{ .Title }}</h1>
-        <div class="post-meta">
-          {{- with .GetTerms "categories" }}
-          <span class="post-meta-cats">{{ range $i, $c := . }}{{ if $i }} / {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>{{ end }}</span>
-          {{- end }}
+        <p class="eyebrow post-eyebrow">
           <span>{{ .Date.Format "2006-01-02" }}</span>
-          {{- if .WordCount }}
-          <span>{{ .WordCount }} 字</span>
-          <span>{{ .ReadingTime }} 分钟</span>
+          {{- with .GetTerms "categories" }}
+          <span class="post-eyebrow-cats">{{ range $i, $c := . }}{{ if $i }} / {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>{{ end }}</span>
           {{- end }}
-          {{- $last := .Lastmod.Format "2006-01-02" }}
-          {{- if and (ne $last (.Date.Format "2006-01-02")) (not .Lastmod.IsZero) }}
-          <span>更新于 {{ $last }}</span>
+        </p>
+        <div class="post-title-row">
+          <h1>{{ .Title }}</h1>
+          <div class="post-title-meta">
+            {{- if .WordCount }}
+            <span>{{ .WordCount }} 字</span>
+            <span>{{ .ReadingTime }} 分钟</span>
+            {{- end }}
+            {{- $last := .Lastmod.Format "2006-01-02" }}
+            {{- if and (ne $last (.Date.Format "2006-01-02")) (not .Lastmod.IsZero) }}
+            <span>更新于 {{ $last }}</span>
+            {{- end }}
+          </div>
+        </div>
+        <div class="post-meta">
+          {{- with .GetTerms "tags" }}
+          <ul class="tag-list post-meta-tags">
+            {{- range . }}
+            <li><a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a></li>
+            {{- end }}
+          </ul>
           {{- end }}
         </div>
       </header>
@@ -34,18 +48,9 @@
         {{ .Content }}
       </div>
 
+      {{- if or .PrevInSection .NextInSection }}
       <div class="post-finial" aria-hidden="true"></div>
-
-      {{- if or (.GetTerms "tags") .PrevInSection .NextInSection }}
       <footer class="post-footer">
-        {{- with .GetTerms "tags" }}
-        <ul class="tag-list">
-          {{- range . }}
-          <li><a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a></li>
-          {{- end }}
-        </ul>
-        {{- end }}
-        {{- if or .PrevInSection .NextInSection }}
         <nav class="post-nav" aria-label="相邻文章">
           {{- with .PrevInSection }}
           <a class="prev" href="{{ .RelPermalink }}">
@@ -62,13 +67,13 @@
           </a>
           {{- end }}
         </nav>
-        {{- end }}
       </footer>
       {{- end }}
     </article>
 
     {{- if $hasToc }}
     <aside class="post-toc" aria-label="文章目录">
+      <p class="eyebrow post-toc-label">目录</p>
       {{ replace $toc "TableOfContents" "TableOfContentsSide" | safeHTML }}
     </aside>
     {{- end }}

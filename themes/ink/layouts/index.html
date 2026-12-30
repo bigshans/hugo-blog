@@ -6,7 +6,8 @@
   <section class="masthead">
     <div class="masthead-copy">
       <p class="eyebrow">{{ with site.Params.since }}Since {{ . }}{{ else }}Blog{{ end }}</p>
-      <h1 class="masthead-title">记录技术、阅读<span class="mark">与生活</span>。</h1>
+      {{- $tagline := site.Params.tagline | default "记录技术、阅读<span class=\"mark\">与生活</span>。" -}}
+      <h1 class="masthead-title">{{ $tagline | safeHTML }}</h1>
       <ul class="masthead-stats">
         <li><a href="{{ "post/" | relURL }}"><span class="stat-num">{{ len $posts }}</span><span class="stat-label">文章</span></a></li>
         <li><a href="{{ "tags/" | relURL }}"><span class="stat-num">{{ len site.Taxonomies.tags }}</span><span class="stat-label">标签</span></a></li>
@@ -31,9 +32,26 @@
     {{- end }}
   </section>
 
-  <div class="home-list">
-    {{- partial "post-list.html" (dict "pages" $paginator.Pages "summary" true) }}
-  </div>
+  <ul class="stream">
+    {{- range $paginator.Pages.GroupByDate "2006" }}
+    <li class="stream-year">
+      <h2 class="stream-year-num">{{ .Key }}</h2>
+      <span class="stream-year-count">{{ len .Pages }} 篇</span>
+    </li>
+    {{- range $i, $p := .Pages }}
+    <li class="stream-row" data-reveal style="--d: {{ mul (mod $i 6) 40 }}ms">
+      <time class="post-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "01-02" }}</time>
+      <div class="post-entry">
+        <a class="post-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+        {{- $text := $p.Summary | plainify | htmlUnescape | chomp }}
+        {{- with $text }}
+        <p class="post-summary">{{ . | truncate 110 }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
 
   {{- partial "pagination.html" $paginator }}
 {{ end }}

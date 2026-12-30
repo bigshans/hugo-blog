@@ -20,6 +20,7 @@
 {{- end }}
 <link rel="preload" href="/fonts/apple-chancery-webfont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ "favicon.png" | relURL }}">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | relURL }}">
@@ -55,6 +56,24 @@
 </script>
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $deconstruct := resources.Get "css/deconstruct.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $deconstruct.RelPermalink }}" integrity="{{ $deconstruct.Data.Integrity }}">
+{{- with resources.Get "css/frame.css" }}
+{{- $frame := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $frame.RelPermalink }}" integrity="{{ $frame.Data.Integrity }}">
+{{- end }}
+{{- with resources.Get "css/zoom.css" }}
+{{- $zoom := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $zoom.RelPermalink }}" integrity="{{ $zoom.Data.Integrity }}">
+{{- end }}
+{{- with resources.Get "css/reader.css" }}
+{{- $reader := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $reader.RelPermalink }}" integrity="{{ $reader.Data.Integrity }}">
+{{- end }}
+{{- with resources.Get "css/listing.css" }}
+{{- $listing := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $listing.RelPermalink }}" integrity="{{ $listing.Data.Integrity }}">
+{{- end }}
 {{- if .IsPage }}
 {{- template "_internal/opengraph.html" . -}}
 {{- template "_internal/twitter_cards.html" . -}}

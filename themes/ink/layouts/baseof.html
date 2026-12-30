@@ -18,5 +18,9 @@
     {{- partial "live2d.html" . -}}
     {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    {{- with resources.Get "js/zoom.js" }}
+    {{- $zoom := . | minify | fingerprint }}
+    <script src="{{ $zoom.RelPermalink }}" integrity="{{ $zoom.Data.Integrity }}" defer></script>
+    {{- end }}
   </body>
 </html>

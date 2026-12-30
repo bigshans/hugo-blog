@@ -70,6 +70,13 @@
   --grain-opacity: 0.16;
   --grain-blend: multiply;
 
+  /* Deep-ink surface: the footer band is the page's one dark anchor */
+  --panel-bg: #1f1d1a;
+  --panel-ink: #f7f3ec;
+  --panel-muted: rgba(247, 243, 236, 0.62);
+  --panel-line: rgba(247, 243, 236, 0.16);
+  --panel-accent: #e8917a;
+
   --font-kai: "LXGW WenKai", "霞鹜文楷", "LXGW WenKai Screen", "霞鹜文楷 Screen",
     "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC",
     "STSong", "SimSun", Georgia, serif;
@@ -90,6 +97,12 @@
 }
 
 :root[data-theme="dark"] {
+  --panel-bg: #1c1a18;
+  --panel-ink: #f1ede6;
+  --panel-muted: rgba(241, 237, 230, 0.58);
+  --panel-line: rgba(255, 255, 255, 0.12);
+  --panel-accent: #e08a70;
+
   --bg: #131211;
   --ink: #edeae4;
   --ink-2: #aaa49a;
@@ -117,6 +130,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --panel-bg: #1c1a18;
+    --panel-ink: #f1ede6;
+    --panel-muted: rgba(241, 237, 230, 0.58);
+    --panel-line: rgba(255, 255, 255, 0.12);
+    --panel-accent: #e08a70;
+
     --bg: #131211;
     --ink: #edeae4;
     --ink-2: #aaa49a;
@@ -512,12 +531,12 @@ main {
 }
 
 .masthead-title {
-  margin: 0.85rem 0 0;
+  margin: 1rem 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 3.4vw, 1.95rem);
+  font-size: clamp(2rem, 5vw, 2.85rem);
   font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: 0.015em;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
 }
 
 .masthead-title .mark {
@@ -531,7 +550,7 @@ main {
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   list-style: none;
-  margin: 1.15rem 0 0;
+  margin: 1.35rem 0 0;
   padding: 0;
 }
 
@@ -638,8 +657,66 @@ main {
 
 /* Post list --------------------------------------------------------------- */
 
-.home-list {
-  padding-top: 0.35rem;
+/* Home stream: full-width year headers above rows sharing one date rail,
+   with hairlines only between years. */
+.stream {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stream-year {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-top: 2.4rem;
+  padding-top: 1.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.stream-year:first-child {
+  margin-top: 0;
+  padding-top: 1.5rem;
+  border-top: 0;
+}
+
+.stream-year-num {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stream-year-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.stream-row {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  column-gap: 1.4rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+}
+
+.stream-row .post-date {
+  font-size: 0.76rem;
+  transition: color 0.25s ease;
+}
+
+.stream-row:hover .post-link {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+
+.stream-row:hover .post-date {
+  color: var(--accent);
 }
 
 .post-list,
@@ -1582,9 +1659,11 @@ main.post-main .wrap {
 
 /* Footer ------------------------------------------------------------------ */
 
+/* The one deep-ink band on the page: it grounds the bottom of every view */
 .site-footer {
   margin-top: 4.5rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--panel-line);
+  background: var(--panel-bg);
 }
 
 .footer-inner {
@@ -1593,10 +1672,10 @@ main.post-main .wrap {
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem 1.5rem;
-  padding: 1.4rem 0 2.75rem;
+  padding: 1.7rem 0 2.75rem;
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: var(--ink-3);
+  color: var(--panel-muted);
 }
 
 .footer-links {
@@ -1618,7 +1697,7 @@ main.post-main .wrap {
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--panel-accent);
 }
 
 /* Chroma syntax ----------------------------------------------------------- */
@@ -1909,9 +1988,9 @@ main.post-main .wrap {
   }
 
   .masthead-title {
-    margin-top: 0.55rem;
-    font-size: 1.42rem;
-    line-height: 1.4;
+    margin-top: 0.6rem;
+    font-size: 1.75rem;
+    line-height: 1.3;
   }
 
   .masthead-stats {
@@ -2128,7 +2207,7 @@ main.post-main .wrap {
   }
 
   .footer-inner {
-    padding: 1.25rem 0 2.25rem;
+    padding: 1.5rem 0 2.25rem;
   }
 
   .term-index {
@@ -2148,6 +2227,25 @@ main.post-main .wrap {
 
   .not-found a.home-link {
     padding: 0.6rem 1.3rem;
+  }
+
+  .stream-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stream-year {
+    margin-top: 1.8rem;
+    padding-top: 1.2rem;
+    gap: 0.6rem;
+  }
+
+  .stream-year-num {
+    font-size: clamp(1.9rem, 8vw, 2.8rem);
+  }
+
+  .stream-row {
+    gap: 0.2rem;
+    padding: 0.8rem 0;
   }
 }
 

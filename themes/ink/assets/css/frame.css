@@ -1,0 +1,272 @@
+/* ==========================================================================
+   ink — constructivist page frame (flat colour blocks only)
+   Loaded after main.css / deconstruct.css. Geometry is identical in light
+   and dark; only inherited tokens colour it. Reading column (43rem / 1.78)
+   is never touched.
+   ========================================================================== */
+
+/* Full-height document: header at top, footer anchored to the bottom of
+   short pages, normal scrolling when content is long. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  flex: 0 0 auto;
+}
+
+/* Clean flat background: body itself is var(--bg), so every word of the
+   masthead, year groups and 43rem reading column sits on solid colour with
+   full contrast. Grain and decorative planes are retired. */
+body::before {
+  content: none;
+}
+
+body::after {
+  opacity: 0;
+}
+
+/* Footer: deep-ink band with an off-centre brick-red block on its top edge. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: max(var(--gutter), calc((100vw - var(--measure)) / 2));
+  width: 5.5rem;
+  height: 3px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+/* Full-bleed hard-edge topbar -------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 100%;
+  min-height: 58px;
+  padding: 0.5rem var(--gutter);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* A single brick-red constructivist tick at the left edge of the bar. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.brand-icon {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+  transform: translateY(0.08em);
+}
+
+.brand-icon::before {
+  content: "";
+  position: absolute;
+  left: -18%;
+  top: 50%;
+  width: 136%;
+  height: 2px;
+  background: var(--accent);
+  /* Same slope as favicon.svg: (−24, 52) → (58, 20) ≈ −21.2deg. */
+  transform: translateY(-50%) rotate(-21deg);
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    width: 100%;
+    min-height: 54px;
+    padding: 0.4rem var(--gutter);
+  }
+
+  .brand-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.brand {
+  gap: 0.45rem;
+}
+
+/* Constructivist masthead: asymmetric left title + corner wedge ---------- */
+
+.masthead-copy {
+  text-align: left;
+}
+
+@media (min-width: 641px) {
+  .masthead {
+    display: block;
+  }
+
+  .masthead-copy {
+    position: relative;
+    /* Keep the headline on one line, inside the 43rem measure with room
+       for the wedge outside the text's right edge. */
+    padding-right: 5.5rem;
+    min-width: 0;
+  }
+
+  /* Hard-cut brick-red right triangle above the eyebrow, outside the
+     headline's line box: never overlaps a glyph. */
+  .masthead-copy::after {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    right: 0;
+    width: 3.75rem;
+    height: 3.75rem;
+    background: var(--accent);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    pointer-events: none;
+  }
+
+  .masthead-title {
+    /* Cancel the deconstruct.css bleed and centre vocabulary: left edge
+       aligns to the 43rem measure, bold serif, tight leading, one line. */
+    --bleed: 0rem;
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+    margin-top: 1.15rem;
+    margin-bottom: 0.65rem;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.9vw, 2.85rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-align: left;
+    transform: none;
+  }
+
+  .masthead .eyebrow {
+    margin-left: 0;
+    font-weight: 600;
+    padding-right: 4rem;
+  }
+
+  .masthead-stats {
+    justify-content: flex-start;
+    gap: 0.5rem 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    padding-top: 2.8rem;
+  }
+
+  .masthead-title {
+    margin-top: 0.6rem;
+    margin-bottom: 0.45rem;
+    margin-inline: 0;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.26;
+    letter-spacing: -0.015em;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .masthead .eyebrow {
+    margin-left: 0;
+  }
+
+  .masthead-stats {
+    justify-content: flex-start;
+    gap: 0.3rem 1.1rem;
+  }
+
+  .masthead::before {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    right: var(--gutter);
+    width: 1.8rem;
+    height: 1.8rem;
+    background: var(--accent);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    pointer-events: none;
+  }
+}
+
+/* Hard-edge pinned notes: no glass, no radius, no shadow ----------------- */
+
+.pinned-note {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.pinned-note:hover {
+  border-color: var(--line-strong);
+  border-left-color: var(--accent);
+  background: var(--code-bg);
+  box-shadow: none;
+  transform: none;
+}
+
+.pinned-badge {
+  border-radius: 0;
+}
+
+/* Year groups: hard brick-red bar, no rotation --------------------------- */
+
+.stream-year-num {
+  position: relative;
+  transform: none;
+}
+
+.stream-year-num::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.3rem;
+  width: 2.4rem;
+  height: 3px;
+  background: var(--accent);
+  transform: skewX(-28deg);
+  pointer-events: none;
+}

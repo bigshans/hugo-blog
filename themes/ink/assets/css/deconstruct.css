@@ -1,0 +1,32 @@
+/* ==========================================================================
+   ink — restrained deconstructivist accents (home only)
+   Page furniture only: a bleeding masthead title.
+   Geometry is identical in light and dark; only inherited tokens colour it.
+   ========================================================================== */
+
+/* Masthead bleed-out ------------------------------------------------------ */
+
+@media (min-width: 641px) {
+  .masthead-title {
+    /* Pull the title out to the page gutter, leaving eyebrow and stats
+       aligned to the 43rem measure. */
+    --bleed: max(0rem, calc((100vw - var(--measure)) / 2 - var(--gutter)));
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+    margin-left: calc(-1 * var(--bleed));
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+    line-height: 1.16;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead-title {
+    margin-left: 0;
+    width: auto;
+    max-width: none;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    white-space: normal;
+  }
+}

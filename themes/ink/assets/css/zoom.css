@@ -1,0 +1,138 @@
+/* ==========================================================================
+   ink — article image lightbox
+   Geometry is identical in light and dark; only inherited tokens colour it.
+   ========================================================================== */
+
+.prose img,
+.post-content img {
+  cursor: zoom-in;
+  transition: opacity 0.22s ease, transform 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.prose a img,
+.post-content a img {
+  cursor: inherit;
+  transition: none;
+}
+
+.prose img:hover,
+.post-content img:hover {
+  opacity: 0.92;
+  transform: scale(1.012);
+  border-color: var(--accent);
+}
+
+.prose a img:hover,
+.post-content a img:hover {
+  opacity: 1;
+  transform: none;
+  border-color: var(--line);
+}
+
+.prose img:focus-visible,
+.post-content img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ink-zoom[hidden],
+.ink-zoom-caption[hidden] {
+  display: none !important;
+}
+
+.ink-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 1.5rem;
+  background: rgba(14, 13, 12, 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+  box-sizing: border-box;
+}
+
+.ink-zoom-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  cursor: zoom-out;
+}
+
+.ink-zoom-img {
+  display: block;
+  max-width: 92vmin;
+  max-height: 92vmin;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--panel-line);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  cursor: zoom-out;
+}
+
+.ink-zoom-caption {
+  max-width: 92vmin;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--panel-muted);
+  cursor: zoom-out;
+}
+
+.ink-zoom-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--panel-line);
+  border-radius: 50%;
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ink-zoom-close:hover,
+.ink-zoom-close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ink-zoom-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose img,
+  .post-content img,
+  .ink-zoom-close {
+    transition: none;
+  }
+
+  .prose img:hover,
+  .post-content img:hover {
+    transform: none;
+  }
+}
