@@ -78,4 +78,17 @@
     </aside>
     {{- end }}
   </div>
+
+  {{- if $hasToc }}
+  <div class="toc-dock" role="complementary" aria-label="文章目录">
+    <button class="toc-dock-toggle" type="button" aria-expanded="false" aria-controls="toc-dock-body">
+      <span class="toc-dock-title">目录</span>
+      <span class="toc-dock-current"></span>
+      <span class="toc-dock-arrow" aria-hidden="true">▲</span>
+    </button>
+    <div class="toc-dock-body" id="toc-dock-body">
+      {{ replace $toc "TableOfContents" "TableOfContentsDock" | safeHTML }}
+    </div>
+  </div>
+  {{- end }}
 {{ end }}

@@ -1,0 +1,515 @@
+/* ==========================================================================
+   ink — mobile experience (≤640px)
+   Loaded last: header navigation collapses into a dropdown panel, and the
+   article TOC becomes a compact bottom-left dock. Reading column, fonts,
+   line-height and light/dark token symmetry are untouched.
+   ========================================================================== */
+
+/* Registered colour tokens: flipping data-theme interpolates every consumer
+   smoothly (background, ink, rules, accent) without extra per-element CSS. */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #faf8f4;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1f1d1a;
+}
+@property --ink-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #57534d;
+}
+@property --ink-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8c867d;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e7e2d9;
+}
+@property --line-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d3ccc0;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a63d2f;
+}
+@property --accent-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(166, 61, 47, 0.14);
+}
+@property --code-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(244, 241, 234, 0.66);
+}
+@property --code-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(230, 225, 215, 0.85);
+}
+@property --panel-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1f1d1a;
+}
+@property --panel-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f7f3ec;
+}
+@property --panel-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(247, 243, 236, 0.62);
+}
+@property --panel-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(247, 243, 236, 0.16);
+}
+@property --panel-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e8917a;
+}
+
+:root {
+  --theme-fade: 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    --bg var(--theme-fade), --ink var(--theme-fade),
+    --ink-2 var(--theme-fade), --ink-3 var(--theme-fade),
+    --line var(--theme-fade), --line-strong var(--theme-fade),
+    --accent var(--theme-fade), --accent-soft var(--theme-fade),
+    --code-bg var(--theme-fade), --code-border var(--theme-fade),
+    --panel-bg var(--theme-fade), --panel-ink var(--theme-fade),
+    --panel-muted var(--theme-fade), --panel-line var(--theme-fade),
+    --panel-accent var(--theme-fade);
+}
+
+/* One-shot spin when the theme button is pressed. */
+@keyframes theme-icon-turn {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(0.78); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.theme-toggle.is-switching svg {
+  animation: theme-icon-turn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 640px) {
+  /* Header: brand + theme toggle + hamburger ----------------------------- */
+  .header-inner {
+    position: relative;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .theme-toggle {
+    order: 1;
+    border-radius: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: color 0.25s ease, border-color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.9);
+  }
+
+  .nav-toggle {
+    order: 2;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.25s ease, border-color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-toggle:active {
+    transform: scale(0.92);
+  }
+
+  .nav-toggle svg {
+    position: absolute;
+    display: block;
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.65);
+    transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-toggle .icon-menu {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-toggle[aria-expanded="true"] .icon-menu {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.65);
+  }
+
+  .nav-toggle[aria-expanded="true"] .icon-close {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Dropdown: height + fade + staggered rows, no display toggling -------- */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: block;
+    max-height: 0;
+    margin: 0;
+    padding: 0 var(--gutter);
+    border-bottom: 1px solid transparent;
+    border-top: 1px solid transparent;
+    background: var(--bg);
+    box-shadow: none;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    font-size: 0.92rem;
+    transition:
+      max-height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease,
+      visibility 0s linear 0.36s;
+  }
+
+  .site-header.nav-open .site-nav {
+    max-height: 16rem;
+    padding: 0.35rem var(--gutter) 0.55rem;
+    border-bottom-color: var(--line-strong);
+    border-top-color: var(--line);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .site-nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header.nav-open .site-nav::before {
+    transform: scaleY(1);
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.68rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition:
+      opacity 0.26s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease;
+  }
+
+  .site-header.nav-open .site-nav a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-header.nav-open .site-nav a:nth-child(1) { transition-delay: 0.03s; }
+  .site-header.nav-open .site-nav a:nth-child(2) { transition-delay: 0.07s; }
+  .site-header.nav-open .site-nav a:nth-child(3) { transition-delay: 0.11s; }
+  .site-header.nav-open .site-nav a:nth-child(4) { transition-delay: 0.15s; }
+
+  .site-nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--ink);
+  }
+
+  .site-nav a::after {
+    display: none;
+  }
+
+  .nav-icon {
+    color: var(--accent);
+  }
+
+  .nav-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Inline TOC stays as a collapsible block, but the article page's primary
+     TOC on narrow screens is the floating bottom-left dock below. */
+  .post-layout.has-toc .toc {
+    display: none;
+  }
+
+  /* Bottom-left TOC dock ------------------------------------------------ */
+  .toc-dock {
+    position: fixed;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    z-index: 60;
+    display: none;
+    width: min(15.5rem, calc(100vw - 1.7rem));
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: none;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(10px);
+    animation: dock-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  }
+
+  @keyframes dock-enter {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .toc-dock-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .toc-dock-toggle::before {
+    content: "";
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--accent);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toc-dock.is-open .toc-dock-toggle::before {
+    transform: rotate(45deg);
+  }
+
+  .toc-dock-toggle .toc-dock-title {
+    flex: 1 1 auto;
+  }
+
+  .toc-dock-toggle .toc-dock-current {
+    flex: 0 1 auto;
+    overflow: hidden;
+    color: var(--ink-3);
+    letter-spacing: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+  }
+
+  .toc-dock-toggle .toc-dock-arrow {
+    flex: none;
+    color: var(--accent);
+    font-size: 0.8rem;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toc-dock.is-open .toc-dock-toggle .toc-dock-arrow {
+    transform: rotate(180deg);
+  }
+
+  .toc-dock-body {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease;
+  }
+
+  .toc-dock.is-open .toc-dock-body {
+    max-height: min(calc(60vh - 2.2rem), 19.5rem);
+    opacity: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .toc-dock-body nav {
+    padding: 0.2rem 0.65rem 0.6rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+
+  .toc-dock.is-open .toc-dock-body nav li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .toc-dock-body nav::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .toc-dock-body nav::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+  }
+
+  .toc-dock ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.6rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .toc-dock ul ul {
+    margin-top: 0.1rem;
+    padding-left: 0.6rem;
+  }
+
+  .toc-dock li {
+    margin: 0.18rem 0;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toc-dock.is-open .toc-dock-body nav li:nth-child(1) { transition-delay: 0.03s; }
+  .toc-dock.is-open .toc-dock-body nav li:nth-child(2) { transition-delay: 0.05s; }
+  .toc-dock.is-open .toc-dock-body nav li:nth-child(3) { transition-delay: 0.07s; }
+  .toc-dock.is-open .toc-dock-body nav li:nth-child(4) { transition-delay: 0.09s; }
+  .toc-dock.is-open .toc-dock-body nav li:nth-child(5) { transition-delay: 0.11s; }
+  .toc-dock.is-open .toc-dock-body nav li:nth-child(6) { transition-delay: 0.13s; }
+
+  .toc-dock a {
+    position: relative;
+    display: block;
+    color: var(--ink-2);
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 0.22s ease;
+  }
+
+  .toc-dock a::before {
+    content: "";
+    position: absolute;
+    left: -0.65rem;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transform: scaleY(0.4);
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toc-dock a.is-active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .toc-dock a.is-active::before,
+  .toc-dock a:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .toc-dock a:active {
+    color: var(--accent);
+  }
+
+  .post-layout.has-toc ~ .toc-dock {
+    display: block;
+  }
+}
+
+@media (min-width: 641px) {
+  .nav-toggle,
+  .toc-dock {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+
+  .theme-toggle.is-switching svg,
+  .toc-dock {
+    animation: none;
+  }
+
+  .toc-dock {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-nav,
+  .site-nav::before,
+  .site-nav a,
+  .nav-toggle svg,
+  .toc-dock-body,
+  .toc-dock-toggle::before,
+  .toc-dock-arrow,
+  .toc-dock li,
+  .toc-dock a,
+  .toc-dock a::before {
+    transition: none;
+  }
+
+  .toc-dock li {
+    opacity: 1;
+    transform: none;
+  }
+}

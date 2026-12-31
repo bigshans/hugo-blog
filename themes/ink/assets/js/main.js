@@ -1,6 +1,47 @@
 (function () {
   "use strict";
 
+  /* Mobile dropdown navigation -------------------------------------------- */
+  var navToggle = document.querySelector(".nav-toggle");
+  var nav = document.querySelector(".site-nav");
+  var header = document.querySelector(".site-header");
+
+  function closeNav() {
+    if (!navToggle || !nav || !header) return;
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "展开导航菜单");
+    header.classList.remove("nav-open");
+  }
+
+  if (navToggle && nav && header) {
+    navToggle.addEventListener("click", function () {
+      var open = navToggle.getAttribute("aria-expanded") === "true";
+      if (open) {
+        closeNav();
+      } else {
+        navToggle.setAttribute("aria-expanded", "true");
+        navToggle.setAttribute("aria-label", "收起导航菜单");
+        header.classList.add("nav-open");
+      }
+    });
+
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeNav();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!header.contains(e.target)) closeNav();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNav();
+    });
+
+    window.matchMedia("(min-width: 641px)").addEventListener("change", function (e) {
+      if (e.matches) closeNav();
+    });
+  }
+
   /* Theme toggle ---------------------------------------------------------- */
   var root = document.documentElement;
   var toggle = document.querySelector(".theme-toggle");
@@ -18,6 +59,9 @@
     toggle.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
       root.dataset.theme = next;
+      toggle.classList.remove("is-switching");
+      void toggle.offsetWidth;
+      toggle.classList.add("is-switching");
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
@@ -135,17 +179,49 @@
     h.insertBefore(anchor, h.firstChild);
   });
 
-  /* Scroll-spy highlight for the sticky side-rail TOC --------------------- */
-  var tocSide = document.querySelector(".post-toc nav");
-  if (tocSide) {
+  /* Mobile TOC dock open/close -------------------------------------------- */
+  var dockEl = document.querySelector(".toc-dock");
+  var dockToggle = document.querySelector(".toc-dock-toggle");
+
+  function closeDock() {
+    if (!dockEl || !dockToggle) return;
+    dockEl.classList.remove("is-open");
+    dockToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (dockEl && dockToggle) {
+    dockToggle.addEventListener("click", function () {
+      var open = dockEl.classList.toggle("is-open");
+      dockToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    dockEl.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeDock();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDock();
+    });
+  }
+
+  /* Scroll-spy highlight for the desktop side-rail and mobile TOC dock ---- */
+  var tocContainers = Array.prototype.slice.call(
+    document.querySelectorAll(".post-toc nav, .toc-dock nav")
+  ).filter(function (nav) { return !!nav; });
+
+  if (tocContainers.length) {
     var headings = Array.prototype.slice.call(
       document.querySelectorAll(".prose h2[id], .prose h3[id]")
     );
-    var tocLinks = {};
-    tocSide.querySelectorAll("a[href^='#']").forEach(function (a) {
-      var id = decodeURIComponent(a.getAttribute("href").slice(1));
-      tocLinks[id] = a;
+    var tocLinkSets = tocContainers.map(function (container) {
+      var links = {};
+      container.querySelectorAll("a[href^='#']").forEach(function (a) {
+        var id = decodeURIComponent(a.getAttribute("href").slice(1));
+        links[id] = a;
+      });
+      return { container: container, links: links };
     });
+    var dockCurrent = document.querySelector(".toc-dock-current");
 
     if (headings.length) {
       var activeToc = null;
@@ -154,29 +230,36 @@
       var rail = document.querySelector(".post-toc");
 
       var setActive = function (id) {
-        var link = tocLinks[id];
-        if (!link || link === activeToc) return;
-        if (activeToc) {
-          activeToc.classList.remove("is-active");
-          activeToc.removeAttribute("aria-current");
-        }
-        link.classList.add("is-active");
-        link.setAttribute("aria-current", "true");
-        activeToc = link;
-        if (rail) {
-          var lr = link.getBoundingClientRect();
-          var rr = rail.getBoundingClientRect();
-          if (lr.top < rr.top + 12 || lr.bottom > rr.bottom - 12) {
-            rail.scrollTop += lr.top - rr.top - rr.height / 2 + lr.height / 2;
+        if (id === activeToc) return;
+        activeToc = id;
+        tocLinkSets.forEach(function (set) {
+          var link = set.links[id];
+          if (link && set.container === (rail ? rail.querySelector("nav") : null)) {
+            var lr = link.getBoundingClientRect();
+            var rr = rail.getBoundingClientRect();
+            if (lr.top < rr.top + 12 || lr.bottom > rr.bottom - 12) {
+              rail.scrollTop += lr.top - rr.top - rr.height / 2 + lr.height / 2;
+            }
           }
+          Object.keys(set.links).forEach(function (key) {
+            var l = set.links[key];
+            l.classList.toggle("is-active", key === id);
+            if (key === id) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+        });
+        if (dockCurrent) {
+          var activeLink = tocLinkSets.reduce(function (found, set) {
+            return found || set.links[id];
+          }, null);
+          dockCurrent.textContent = activeLink ? activeLink.textContent : "";
         }
       };
 
       var updateSpy = function () {
         spyTicking = false;
-        if (!rail || rail.offsetParent === null) return;
-        var header = document.querySelector(".site-header");
-        var offset = header ? header.getBoundingClientRect().bottom + 16 : 92;
+        var siteHeader = document.querySelector(".site-header");
+        var offset = siteHeader ? siteHeader.getBoundingClientRect().bottom + 16 : 92;
         var currentId = null;
         headings.forEach(function (el) {
           if (el.getBoundingClientRect().top <= offset) {
@@ -186,9 +269,14 @@
         if (currentId) {
           setActive(currentId);
         } else if (activeToc) {
-          activeToc.classList.remove("is-active");
-          activeToc.removeAttribute("aria-current");
           activeToc = null;
+          tocLinkSets.forEach(function (set) {
+            Object.keys(set.links).forEach(function (key) {
+              set.links[key].classList.remove("is-active");
+              set.links[key].removeAttribute("aria-current");
+            });
+          });
+          if (dockCurrent) dockCurrent.textContent = "";
         }
       };
 

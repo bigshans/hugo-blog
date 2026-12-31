@@ -74,6 +74,10 @@
 {{- $listing := . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $listing.RelPermalink }}" integrity="{{ $listing.Data.Integrity }}">
 {{- end }}
+{{- with resources.Get "css/mobile.css" }}
+{{- $mobile := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $mobile.RelPermalink }}" integrity="{{ $mobile.Data.Integrity }}">
+{{- end }}
 {{- if .IsPage }}
 {{- template "_internal/opengraph.html" . -}}
 {{- template "_internal/twitter_cards.html" . -}}
