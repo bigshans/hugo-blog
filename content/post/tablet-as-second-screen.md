@@ -27,7 +27,7 @@ KDE 的 `krfb-virtualmonitor`，能在 KWin 里凭空开一块虚拟屏。创建
 
 既然 VNC 不行，那就上 Sunshine + Moonlight。Sunshine 负责抓屏和硬件编码，Moonlight 负责解码和显示。这套方案我在我的另外一台电脑上试过，质量有保障。
 
-Sunshine 我之前就装好了，然后把 Sunshine 配成用户级 systemd 服务。凭据用 `sunshine --creds <用户名> <密码>` 重新设一遍，之后就能从 `https://localhost:47990` 进入管理界面。平板那边的客户端，额外下了 Moonlight ，再 adb 安装上去。
+Sunshine 我之前就装好了，然后把 Sunshine 配成用户级 systemd 服务。凭据用 `/usr/bin/sunshine --creds <用户名> <密码>` 重新设一遍，之后就能从 `https://localhost:47990` 进入管理界面。平板那边的客户端，额外下了 Moonlight ，再 adb 安装上去。
 
 配对走的是 Sunshine 的网页接口：先在 Moonlight 里添加主机，拿到四位数 PIN，再 `POST` 到管理界面的 `/api/pin`。这里踩过一个坑：如果上一次连接失败留下了“正在串流”的幽灵状态，Moonlight 点应用时会弹出“退出当前游戏并开始这个游戏”，怎么点都进不去；把 Sunshine 服务重启一遍、清掉残留会话，再用 `am force-stop com.limelight` 杀掉客户端重来就好了。
 
@@ -35,7 +35,7 @@ Sunshine 我之前就装好了，然后把 Sunshine 配成用户级 systemd 服�
 
 我想要的是一块扩展屏，不是主屏的镜像。物理显示器还占着主输出，Sunshine 默认的 KMS 抓屏也只能看到它。于是先加载内核自带的 `vkms` 模块，让系统凭空多出一个 DRM 设备，KWin 随即把它识别为输出 `Virtual-1`，`kscreen-doctor` 可以把它设成 1920×1200，摆在主屏右侧。
 
-接下来是第一个真正的坑。Sunshine 默认的 `capture = kms` 去抓 `Virtual-1` 的帧缓冲，日志里分辨率读得没错，画面却是全黑，GL 那边一直刷 `graphics.cpp:794` 的 502 错误。换成 `capture = kwin`，让它通过 KWin 自己的 ScreenCast 接口取流，图像才正常出来。日志里还会看到 `Failed to gain CAP_SYS_ADMIN` 和 CUDA 格式不支持之类的报错，那些反而不用管。最终 `sunshine.conf` 里只留了几行：
+接下来是第一个真正的坑。Sunshine 默认的 `capture = kms` 去抓 `Virtual-1` 的帧缓冲，日志里分辨率读得没错，画面却是全黑，GL 那边一直刷 `graphics.cpp:794` 的 502 错误。换成 `capture = kwin`，让它通过 KWin 自己的 ScreenCast 接口取流，图像才正常出来。日志里还会看到 `Failed to gain CAP_SYS_ADMIN` 和 CUDA 格式不支持之类的报错，那些反而不用管。最终 `~/.config/sunshine/sunshine.conf` 里只留了几行：
 
 ```ini
 output_name = Virtual-1
