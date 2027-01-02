@@ -65,4 +65,6 @@ copyright = "bigshans"
   tagline = '记录技术、阅读<span class="mark">与生活</span>。'
   author = "bigshans"
   since = "2020"
+  # 首页常读/置顶书签区的可见标签。
+  pinnedLabel = "置顶"
   github = "https://github.com/bigshans"

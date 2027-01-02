@@ -1,0 +1,582 @@
+/* Editorial prototype: private writing index (loaded last) =============== */
+/* Reading column (43rem / 1.78) and prose internals are never touched.    */
+
+/* ---------- Shared page head (archive, tags, categories) --------------- */
+.page-head {
+  padding: 1.6rem 0 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 641px) {
+  .page-head h1 {
+    margin: 0.45rem 0 0;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+}
+.page-head .count {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+/* ---------- Home: masthead, single red rule, quiet stats --------------- */
+.masthead {
+  padding: 1.5rem 0 1.1rem;
+}
+.masthead-copy {
+  padding-right: 0 !important;
+}
+.masthead-copy::after,
+.masthead::before,
+.masthead-title::before {
+  content: none !important;
+  display: none !important;
+}
+.masthead .eyebrow {
+  margin: 0;
+  padding-right: 0 !important;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.masthead-title {
+  position: relative;
+  margin: 0.65rem 0 0;
+  width: auto !important;
+  max-width: none !important;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem) !important;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: normal !important;
+  text-align: left;
+  transform: none;
+  --bleed: 0rem;
+}
+.masthead-title .mark {
+  color: var(--ink);
+  background: none;
+  padding: 0;
+  font-style: italic;
+}
+.masthead-stats {
+  justify-content: flex-start;
+  gap: 0.15rem 1.1rem;
+  margin: 0.5rem 0 0;
+}
+.masthead-stats li a {
+  gap: 0.25rem;
+  color: var(--ink-3);
+  font-size: 0.74rem;
+}
+.masthead-stats .stat-num {
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+.masthead-stats .stat-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Pinned: real articles on the same reading axis ------------ */
+.pinned-notes {
+  display: block;
+  margin: 1rem 0 0;
+  padding: 0.7rem 0 0.2rem;
+  border-top: 1px solid var(--line);
+}
+.pinned-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.pinned-label::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  background: var(--accent);
+}
+/* Pinned reuses the real stream-group > stream-rows > stream-row DOM.
+   Only the light pinned marks and the empty year-rail cell are added. */
+.pinned-notes + .stream {
+  margin-top: 0;
+}
+.pinned-row-group {
+  padding-top: 0.35rem;
+  padding-bottom: 0.55rem;
+}
+.pinned-row-group .pinned-year {
+  position: static;
+}
+.pinned-row + .pinned-row {
+  border-top: 1px solid var(--line);
+}
+.pinned-row .post-entry {
+  min-width: 0;
+}
+.pinned-row .post-link {
+  background-size: 0% 1px;
+}
+.pinned-row:hover .post-link {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+/* ---------- Stream: small year margin note + date/title/summary -------- */
+.stream {
+  margin: 0.4rem 0 0;
+}
+.stream-group {
+  display: grid;
+  grid-template-columns: 73.6px minmax(0, 1fr);
+  column-gap: 22.4px;
+  padding: 1.35rem 0 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.stream-group:first-child {
+  padding-top: 1rem;
+  border-top: 0;
+}
+.stream-year {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  position: sticky;
+  top: 4rem;
+  align-self: start;
+}
+.stream-year-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.9rem !important;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transform: translateY(-0.12rem);
+}
+.stream-year-num::after {
+  content: "";
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  margin-top: 0.45rem;
+  background: var(--accent);
+  transform: none;
+}
+.stream-year-count {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.stream-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stream-row {
+  display: grid !important;
+  grid-template-columns: 46.4px minmax(0, 1fr) !important;
+  column-gap: 14.4px !important;
+  align-items: baseline;
+  gap: 0 !important;
+  padding: 0.7rem 0 !important;
+  margin: 0;
+  border-bottom: 0 !important;
+}
+.stream-row + .stream-row {
+  border-top: 1px solid var(--line);
+}
+.stream-row .post-date {
+  font-size: 0.72rem;
+}
+.stream-row .post-link {
+  font-family: var(--font-kai);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.stream-row .post-summary {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* ---------- Archive: reuse stream, drop legacy big-year overrides ------ */
+.archive {
+  margin-top: 0;
+}
+.archive-year {
+  display: contents;
+}
+.archive-stream .post-summary {
+  display: -webkit-box;
+}
+
+/* ---------- Terms overview: lightweight flowing text index ------------- */
+.term-index {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  row-gap: 0.35rem;
+  margin: 1.3rem 0 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+.term-index > li,
+.term-index > li:first-child {
+  grid-column: auto;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.term-index a,
+.term-index > li:first-child a {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.15rem 0 !important;
+  font-family: var(--font-kai);
+  font-size: 1.02rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.term-index a:hover .term-name {
+  color: var(--accent);
+}
+.term-index .term-count,
+.term-index > li:first-child .term-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem !important;
+  letter-spacing: 0.04em;
+  color: var(--ink-3) !important;
+}
+.term-index .term-count::after {
+  content: "";
+}
+
+/* ---------- Single term page: rows with count, date, summary ----------- */
+.page-head + .term-post-list {
+  margin: 0.4rem 0 0 !important;
+}
+.term-post-list > li {
+  display: block;
+  padding: 0.7rem 0 !important;
+  border-left: 0 !important;
+  border-bottom: 0 !important;
+}
+.term-post-list > li + li {
+  border-top: 1px solid var(--line) !important;
+}
+.term-post-list > li::before {
+  content: none !important;
+  display: none !important;
+}
+.term-post-list .post-entry {
+  display: grid;
+  grid-template-columns: 76.8px minmax(0, 1fr);
+  column-gap: 0.9rem;
+  align-items: baseline;
+}
+.term-post-list .post-date {
+  font-size: 0.72rem;
+  grid-column: 1;
+  grid-row: 1;
+}
+.term-post-list .post-link {
+  font-size: 1.25rem;
+  grid-column: 2;
+  grid-row: 1;
+}
+.term-post-list .post-summary {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* ---------- Pagination: quiet text links ------------------------------- */
+.pagination {
+  margin-top: 1.8rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.74rem;
+}
+.pagination a {
+  padding: 0.25rem 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.pagination a:hover {
+  color: var(--accent);
+  background: transparent;
+}
+
+/* ---------- Article page furniture (not prose) ------------------------- */
+.post-header {
+  padding: 1.5rem 0 1.1rem;
+}
+.post-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+.post-title-row {
+  margin-top: 0.85rem;
+}
+.post-header h1 {
+  font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.post-title-meta {
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+.post-meta {
+  margin-top: 0.9rem;
+}
+.tag-list.post-meta-tags {
+  gap: 0.15rem 0.85rem;
+}
+.post-meta-tags a,
+.tag-list a {
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  transform: none !important;
+}
+.tag-list a:hover {
+  color: var(--accent);
+  border: 0;
+  background: transparent !important;
+}
+.toc {
+  margin-top: 1.1rem;
+  padding: 0.3rem 0 0.2rem 0.9rem;
+  border: 0 !important;
+  border-left: 1px solid var(--line-strong) !important;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.toc summary {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.toc ul {
+  border-left-color: var(--line);
+}
+.post-toc {
+  padding-left: 1rem;
+}
+.post-toc-label {
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.66rem;
+}
+.post-footer {
+  margin-top: 1.6rem !important;
+  padding-top: 1.1rem !important;
+  border-top: 1px solid var(--line);
+}
+.post-nav {
+  gap: 1.4rem;
+}
+.post-nav a {
+  padding: 0.75rem 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line-strong) !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.post-nav a:hover {
+  border-top-color: var(--accent) !important;
+  background: transparent !important;
+  box-shadow: none;
+  transform: none;
+}
+.post-nav .nav-label {
+  font-size: 0.66rem;
+}
+.post-nav .nav-title {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+/* ---------- Footer: quiet hairline, same paper as page ----------------- */
+.site-footer {
+  margin-top: 3.2rem;
+  border-top: 1px solid var(--line) !important;
+  background: var(--bg) !important;
+  color: var(--ink-3);
+}
+.site-footer::before {
+  content: none !important;
+  display: none !important;
+}
+.footer-inner {
+  padding: 1.25rem 0 1.8rem;
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Home/list reveal: static first paint ----------------------- */
+.masthead,
+.page-head,
+.post-header,
+.not-found,
+.stream-row,
+.term-post-list > li {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---------- Mobile ----------------------------------------------------- */
+@media (max-width: 640px) {
+  .page-head {
+    padding: 1.15rem 0 0.95rem;
+  }
+  .page-head h1 {
+    margin-top: 0.35rem;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  .masthead {
+    padding: 1.2rem 0 1rem;
+  }
+  .masthead-title {
+    font-size: 1.15rem !important;
+    margin-top: 0.55rem;
+  }
+  .pinned-notes {
+    margin-top: 0.8rem;
+    padding-top: 0.55rem;
+  }
+  .pinned-label {
+    margin-bottom: 0.2rem;
+  }
+  .stream-group {
+    display: block;
+    grid-template-columns: none;
+    column-gap: 0;
+    padding: 1.1rem 0 0.3rem;
+  }
+  .stream-year {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .pinned-row-group .pinned-year {
+    display: none;
+  }
+  .pinned-row-group {
+    padding-top: 0.15rem;
+    padding-bottom: 0.35rem;
+  }
+  .stream-year-num {
+    display: inline;
+    font-size: 1.6rem !important;
+    transform: none;
+  }
+  .stream-year-num::after {
+    display: none;
+  }
+  .stream-year-count {
+    display: inline;
+    margin: 0;
+  }
+  .stream-row {
+    grid-template-columns: 44.8px minmax(0, 1fr) !important;
+    column-gap: 11.2px !important;
+    padding: 0.6rem 0 !important;
+  }
+  .stream-row .post-link {
+    font-size: 1.12rem;
+  }
+  .stream-row .post-summary {
+    font-size: 0.88rem;
+  }
+  .term-index {
+    column-gap: 1.1rem;
+    margin-top: 1.05rem !important;
+  }
+  .term-index a,
+  .term-index > li:first-child a {
+    font-size: 0.98rem !important;
+  }
+  .term-post-list .post-entry {
+    display: grid !important;
+    grid-template-columns: 76.8px minmax(0, 1fr) !important;
+    column-gap: 11.2px !important;
+  }
+  .term-post-list .post-link {
+    font-size: 1.12rem !important;
+  }
+  .term-post-list .post-summary {
+    font-size: 0.88rem !important;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .post-header {
+    padding: 1.2rem 0 1rem;
+  }
+  .post-header h1 {
+    font-size: 1.45rem;
+    line-height: 1.35;
+  }
+  .post-nav .nav-title {
+    font-size: 0.94rem;
+  }
+  .site-footer {
+    margin-top: 2.4rem;
+  }
+}

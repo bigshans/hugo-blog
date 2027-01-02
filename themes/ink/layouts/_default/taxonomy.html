@@ -5,5 +5,5 @@
     <h1>{{ .Title }}</h1>
     <p class="count">共 {{ len .Pages }} 篇</p>
   </header>
-  {{- partial "post-list.html" (dict "pages" .Pages "variant" "term") }}
+  {{- partial "post-list.html" (dict "pages" .Pages "variant" "term" "summary" true) }}
 {{ end }}

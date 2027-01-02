@@ -71,18 +71,6 @@ body::after {
   backdrop-filter: none;
 }
 
-/* A single brick-red constructivist tick at the left edge of the bar. */
-.site-header::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 100%;
-  background: var(--accent);
-  pointer-events: none;
-}
-
 .brand-icon {
   position: relative;
   flex: none;

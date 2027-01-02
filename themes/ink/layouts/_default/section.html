@@ -8,15 +8,16 @@
   </header>
 
   <div class="archive">
+  <ul class="stream archive-stream">
   {{- range .Pages.GroupByDate "2006" }}
-    <section class="archive-year">
-      <div class="archive-year-head">
-        <h2 class="archive-year-num">{{ .Key }}</h2>
-        <span class="archive-year-count">{{ len .Pages }} 篇</span>
+    <li class="stream-group">
+      <div class="stream-year">
+        <h2 class="stream-year-num">{{ .Key }}</h2>
+        <span class="stream-year-count">{{ len .Pages }} 篇</span>
       </div>
-      <ul>
-        {{- range $i, $p := .Pages }}
-        <li data-reveal style="--d: {{ mul (mod $i 6) 40 }}ms">
+      <ul class="stream-rows">
+        {{- range $p := .Pages }}
+        <li class="stream-row">
           <time class="post-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "01-02" }}</time>
           <div class="post-entry">
             <a class="post-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
@@ -28,7 +29,8 @@
         </li>
         {{- end }}
       </ul>
-    </section>
+    </li>
   {{- end }}
+  </ul>
   </div>
 {{ end }}
